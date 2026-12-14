@@ -50,5 +50,5 @@ export function cameraRig(canvas:HTMLCanvasElement,ground:(x:number,z:number)=>n
    if(flying)rot.y=0
    else{const delta=eye.position.clone().sub(orbit.target);eye.position.set(orbit.target.x,eye.position.y,orbit.target.z+Math.hypot(delta.x,delta.z))}
  }
- return {eye,jump,zoom,mode,step,north}
+ return {eye,jump,zoom,mode,step,north, focus:()=>flying?eye.position:orbit.target}
 }

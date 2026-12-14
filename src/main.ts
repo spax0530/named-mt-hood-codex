@@ -1,4 +1,6 @@
 import './style.css'
+import {buildings} from './buildings'
+import {resorts} from './resorts'
 import * as T from 'three'
 import {terrain,file} from './terrain'
 import {sky,woodland} from './environment'
@@ -37,7 +39,8 @@ async function init(){
    cam.aspect=innerWidth/innerHeight;cam.updateProjectionMatrix()
  }
  quality.onchange=resize;addEventListener('resize',resize);resize()
- const woods=await woodland(map.height);scene.add(woods.trees)
+ const [woods,town,ski]=await Promise.all([woodland(map.height,map.local.crown),buildings(),resorts(map.height)])
+ scene.add(woods.trees,town,ski.overlay)
  const peak=new T.Vector3(1,map.height(1,-4089),-4089)
  let t=performance.now(),prev='',grid=''
  const fmt=(h:number)=>Math.round(h*(checked('feet')?3.28084:1)).toLocaleString('en-US')+(checked('feet')?' ft':' m')
@@ -45,13 +48,17 @@ async function init(){
    requestAnimationFrame(frame)
    rig.step(Math.min(.1,(now-t)/1000));t=now
    const p=cam.position,q=quality.selectedIndex
-   const key=[...p.toArray().map(n=>n.toFixed(3)),...cam.quaternion.toArray().map(n=>n.toFixed(6)),q,innerWidth,innerHeight,checked('pin'),checked('forest'),checked('feet')].join()
+   map.local.select(p,rig.focus(),q)
+   const key=[checked('buildings'),checked('trails'),map.local.revision,...p.toArray().map(n=>n.toFixed(3)),...cam.quaternion.toArray().map(n=>n.toFixed(6)),q,innerWidth,innerHeight,checked('pin'),checked('forest'),checked('feet')].join()
    if(key===prev)return
    prev=key
-   const cell=[Math.round(p.x/300),Math.round(p.z/300),q].join()
+   const cell=[Math.round(p.x/300),Math.round(p.z/300),q,map.local.revision].join()
    if(grid!==cell){map.update(p,q);grid=cell}
    woods.trees.visible=checked('forest')&&p.y-map.height(p.x,p.z)<1800
-   if(woods.trees.visible)woods.update(p,q)
+   if(woods.trees.visible)woods.update(p,q,map.local.revision)
+   town.visible=checked('buildings')
+   ski.show(checked('trails'),cam,map.local.revision)
+   $('legend').hidden=!checked('trails')
    renderer.render(scene,cam)
    $('alt').textContent=fmt(p.y);$('agl').textContent=fmt(p.y-map.height(p.x,p.z))+' above ground'
    $('loc').textContent='10T  '+Math.round(602112+p.x)+' E  '+Math.round(5021184-p.z)+' N'

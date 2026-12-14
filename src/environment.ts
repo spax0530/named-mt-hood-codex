@@ -20,21 +20,31 @@ export function sky(){
  #include <colorspace_fragment>
  }`}))
 }
-export async function woodland(height:(x:number,z:number)=>number){
+export async function woodland(height:(x:number,z:number)=>number,crown:(x:number,z:number)=>number|null){
  const img=new Image();img.src=file('forest.png');await img.decode()
  const canvas=document.createElement('canvas');canvas.width=canvas.height=2048
  const ctx=canvas.getContext('2d')!;ctx.drawImage(img,0,0)
  const mask=ctx.getImageData(0,0,2048,2048).data
  const positions:number[]=[],colors:number[]=[]
- for(let row=0;row<6;row++){
-   const bottom=.08+row*.138,r=.19-row*.023
-   for(let i=0;i<10;i++){
-     const vertex=(j:number)=>{const a=j*.6283185+row*1.37,k=j%2?.76:1
-       positions.push(Math.cos(a)*r*k,bottom+(j%2)*.054,Math.sin(a)*r*k)}
-     positions.push(0,Math.min(1,bottom+.31),0);vertex(i+1);vertex(i)
-     const b=.5+.23*Math.sin(row*43+i)
-     colors.push(b,b+.08,b+.14,.018,.056,.074,.075,.126,.16)
+ // Branch tips droop under the snow. Vary the whorls so adjacent layers overlap.
+ for(let row=0;row<8;row++){
+   const bottom=.05+row*.112,r=.175-row*.017
+   const vertex=(j:number)=>{
+     const a=j*Math.PI/7+row*2.4
+     const k=(j%2?.52:1)*(.88+.16*Math.sin(a*5+row))
+     positions.push(Math.cos(a)*r*k,bottom+(j%2)*.079+.028*Math.sin(3*a),Math.sin(a)*r*k)
    }
+   for(let i=0;i<14;i++){
+     positions.push(0,Math.min(1,bottom+.315-row*.017),0);vertex(i+1);vertex(i)
+     const b=.48+.26*Math.sin(row*43+i)+row*.024
+     const tip=[.055,.101,.13],shade=[.009,.033,.043]
+     colors.push(b,b+.08,b+.14,...(i%2?tip:shade),...(i%2?shade:tip))
+   }
+ }
+ for(let i=0;i<5;i++){
+   positions.push(0,.52,0)
+   for(const j of [i,i+1])positions.push(.012*Math.cos(1.257*j),-.08,.012*Math.sin(1.257*j))
+   for(let k=0;k<3;k++)colors.push(.055,.038,.031)
  }
  const geo=new T.BufferGeometry()
  geo.setAttribute('position',new T.Float32BufferAttribute(positions,3));geo.setAttribute('color',new T.Float32BufferAttribute(colors,3))
@@ -42,8 +52,8 @@ export async function woodland(height:(x:number,z:number)=>number){
  trees.frustumCulled=false;trees.count=0
  const m=new T.Matrix4()
  let last=''
- function update(c:T.Vector3,level:number){
-   const x=Math.round(c.x/120),z=Math.round(c.z/120),key=[x,z,level].join()
+ function update(c:T.Vector3,level:number,revision:number){
+   const x=Math.round(c.x/120),z=Math.round(c.z/120),key=[x,z,level,revision].join()
    if(key===last)return
    last=key;trees.count=0
    const radius=[450,960,1260][level]
@@ -52,9 +62,10 @@ export async function woodland(height:(x:number,z:number)=>number){
      const X=i*10+hash(i,j)*9,Z=j*10+hash(j,i)*9
      if(Math.max(Math.abs(X),Math.abs(Z))>=16384||Math.hypot(X-c.x,Z-c.z)>radius)continue
      const k=Math.floor(X/16+1024)+2048*Math.floor(Z/16+1024)
-     if(trees.count>=42000||mask[k*4]<65+hash(i,j+9)*180)continue
-     const fade=1-T.MathUtils.smoothstep(Math.hypot(X-c.x,Z-c.z),radius*.65,radius); const h=height(X,Z),s=fade*(10+21*hash(i+54,j))*T.MathUtils.clamp((1910-h)/285,.2,1)
-     trees.setMatrixAt(trees.count++,m.makeRotationY(hash(i,j)*6).scale(new T.Vector3(s,s,s)).setPosition(X,h-1,Z))
+     const measured=crown(X,Z)
+     if(trees.count>=42000||(measured===null?mask[k*4]<65+hash(i,j+9)*180:measured<3.5))continue
+     const fade=1-T.MathUtils.smoothstep(Math.hypot(X-c.x,Z-c.z),radius*.65,radius); const h=height(X,Z),s=fade*(measured===null?(10+21*hash(i+54,j))*T.MathUtils.clamp((1910-h)/285,.2,1):measured)
+     trees.setMatrixAt(trees.count++,m.makeRotationY(hash(i,j)*6).scale(new T.Vector3(s*(.73+.42*hash(i+2,j)),s,s*(.75+.43*hash(i,j+1)))).setPosition(X,h-1,Z))
    }
    trees.instanceMatrix.needsUpdate=true
  }

@@ -1,0 +1,56 @@
+[
+  {
+    "name": "camp",
+    "x": -4608,
+    "z": 4608,
+    "trees": true
+  },
+  {
+    "name": "timberline",
+    "x": -1024,
+    "z": 1024,
+    "trees": true
+  },
+  {
+    "name": "meadows",
+    "x": 3072,
+    "z": 1024,
+    "trees": true
+  },
+  {
+    "name": "skibowl",
+    "x": -6144,
+    "z": 6144,
+    "trees": true
+  },
+  {
+    "name": "spur",
+    "x": 7168,
+    "z": -8192,
+    "trees": true
+  },
+  {
+    "name": "palmer",
+    "x": -1024,
+    "z": -1536,
+    "trees": true
+  },
+  {
+    "name": "east",
+    "x": 2048,
+    "z": -2048,
+    "trees": false
+  },
+  {
+    "name": "west",
+    "x": -2560,
+    "z": -4096,
+    "trees": false
+  },
+  {
+    "name": "north",
+    "x": 0,
+    "z": -6144,
+    "trees": false
+  }
+]

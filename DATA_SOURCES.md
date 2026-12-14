@@ -14,10 +14,42 @@
 
 - [Timberline winter map](https://timberlinelodge.com/site/assets/files/4138/timberline_winter_trail_map.pdf) and [webcams](https://timberlinelodge.com/webcams/), Timberline Lodge. Rights retained by publisher. Night camera frame insufficient for snow comparison.
 - [South slopes from Magic Mile](https://rodoaf.remontees-mecaniques.net/usa/timberline/tsd4mag/ok%20%2845%29.JPG), rodo_af, rights reserved. Visual reference only. No reference photos or map art included.
-- Resort bookmarks are approximate viewing targets selected on the aerial base. No imported trail, building or lift data. No source files, models, processed rasters or code from the other implementation.
 
 ## Reproducing the terrain
 
 From the project root with Python 3.12, NumPy, Pillow, rasterio, SciPy and curl, run python tools/fetch.py then (cd raw && bash ../tools/aerial.sh) then python tools/bake.py. Service mosaics can change over time. Keep the committed outputs for exact comparisons.
 
 Three.js (MIT), Vite (MIT), TypeScript (Apache 2.0). See package-lock.json for pinned dependencies.
+
+## Detail areas and structures
+
+Nine 3072 m squares from the same DOGAMI ground and NAIP imagery services exported at 1 m spacing. See public/data/zones.json for centers. The first six add [DOGAMI canopy heights](https://gis.dogami.oregon.gov/arcgis/rest/services/lidar/CANOPY_HEIGHT_MODEL_MOSAIC/ImageServer) under the same distribution policy. Above-ground returns include trees, structures and noise. Crown heights guide procedural trees. The winter surface uses terrain and canopy shadows with estimated snow and cleared areas. Coverage overlaps. The entire valley grid does not have 1 m detail.
+
+© [OpenStreetMap contributors](https://www.openstreetmap.org/copyright), [Oregon extract via Geofabrik](https://download.geofabrik.de/north-america/us/oregon.html), downloaded December 13 Pacific time, MD5 b723a8cfa9a3a477ef1a47a6400166c2. OSM-derived database layers available under [ODbL 1.0](https://opendatacommons.org/licenses/odbl/1-0/) in public/data/detail. Gunzip structures.dat and trails.dat for JSON arrays keyed by OSM way ID. See tools/osm.py and tools/structures.py for extraction and transformations. Ways only, first point within 45.245–45.45 N and 121.56–121.82 W. Roads and parking masks have inferred widths and winter appearance. Some buildings and relations are absent.
+
+38 roof surfaces approximated from filtered returns, 330 height-based models, 32 estimates including Meadows South Lodge, and one fitted Timberline Lodge roof. Window patterns, materials, dormers and eave heights remain approximate. The lodge photograph showed steep wings and a polygonal center where raw lidar produced ridges with pits. Replaced those with fitted planes and a lantern. Government Camp has the inn and museum on opposite sides of the street, but lacks their signs, detailed entrances and accurate facades.
+
+## Mountain operations and map checks
+
+The following operators advertise alpine skiing. Season offerings do not establish today's openings. Summit Pass is included with Timberline. This pass covers downhill terrain. Nordic, tubing and summer activities are outside the run overlay.
+
+- [Timberline and Summit Pass season passes](https://timberlinelodge.com/mountain/season-passes/) and winter map above.
+- [Meadows season passes](https://www.skihood.com/blog/2026-27-season-passes-on-sale-now) and [2026–27 trail map](https://cms.skihood.com/uploads/Trail_Map_20x17_2026_27_map_APPROVED_fd40289331.jpg). Filtered Honey Suckle marked abandoned in OSM.
+- [Skibowl](https://skibowl.com/) and [linked map](https://skibowl.com/wp-content/uploads/2023/04/Trail-Map-WEB-ONLY-22_23-1536x946.jpg). Filename indicates 2022–23, so current accuracy remains uncertain.
+- [Cooper Spur](https://cooperspur.com/downhill-riding/), [conditions](https://cooperspur.com/conditions-report/) and [map](https://www.cooperspur.com/wp-content/uploads/2022/12/CooperSpur_TrailMap_SkiArea.jpg). Some dates are older. OSM names are incomplete here. No separate boundary for Cooper Spur or Summit Pass in the selected ways.
+
+These are visual spot checks. Names and difficulty come from OSM, with 281 named segments and 24 unnamed. Maps and photos remain copyright of the respective owners, used only for comparison. Additional photo references include [Timberline Lodge](https://timberlinelodge.com/site/assets/files/1/timberline_lodge_social.webp), [Huckleberry Inn](https://www.huckleberry-inn.com/wp-content/uploads/2015/08/huckleberry-inn-nighttime-slider.jpg) and [Mt. Hood Cultural Center and Museum](https://b1442940.smushcdn.com/2.0/1442940/wp-content/uploads/2019/12/Mt.-Hood-Museum-Fall-e1718122692772-768x516.jpg).
+
+## Reproducing the detailed layers
+
+Install additional Python dependencies osmium, pyproj and shapely 2. Run the following after the regional build. The Geofabrik latest extract changes daily. Retain the original PBF for repeatable results.
+
+```sh
+python tools/zones.py
+python tools/ground.py
+python tools/canopy.py
+python tools/osm.py
+python tools/detail.py
+python tools/structures.py
+npm run build
+```
