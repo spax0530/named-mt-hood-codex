@@ -1,7 +1,7 @@
 import * as T from 'three'
 import {file} from './terrain'
 export function sky(){
- return new T.Mesh(new T.SphereGeometry(55000,48,24),new T.ShaderMaterial({
+ return new T.Mesh(new T.SphereGeometry(100000,48,24),new T.ShaderMaterial({
  side:T.BackSide,depthWrite:false,vertexShader:`
  varying vec3 ray; void main(){ray=position;gl_Position=projectionMatrix*viewMatrix*vec4(position+cameraPosition,1.);}
  `,fragmentShader:`

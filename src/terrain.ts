@@ -66,5 +66,18 @@ export async function terrain(){
      mesh.geometry.dispose();mesh.geometry=geo;tile.n=n
    }
  }
- return {group,height,update,local}
+ // Interpolate the exact two triangles drawn in a cell, excluding the tile skirts.
+ function surface(x:number,z:number){
+   const ix=Math.floor(x/2048)+8,iz=Math.floor(z/2048)+8
+   if(ix<0||ix>=16||iz<0||iz>=16)return height(x,z)
+   const {mesh,n,cx,cz}=chunks[ix*16+iz]
+   if(!n)return height(x,z)
+   const u=(x-cx+1024)*n/2048,v=(z-cz+1024)*n/2048
+   const i=Math.floor(u),j=Math.floor(v),a=u-i,b=v-j
+   const row=n+3,k=(j+1)*row+i+1,pos=mesh.geometry.attributes.position
+   const right=pos.getY(k+1),down=pos.getY(k+row)
+   return a+b<=1?pos.getY(k)*(1-a-b)+right*a+down*b:
+      pos.getY(k+row+1)*(a+b-1)+right*(1-b)+down*(1-a)
+ }
+ return {group,height,surface,update,local}
 }

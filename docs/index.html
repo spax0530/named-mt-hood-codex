@@ -1,6 +1,6 @@
 <!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Mount Hood · Winter Atlas</title>  <script type="module" crossorigin src="./assets/index-B1ZEb03u.js"></script>
-  <link rel="stylesheet" crossorigin href="./assets/index-Cwo9qBr_.css">
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Mount Hood · Winter Atlas</title>  <script type="module" crossorigin src="./assets/index-D4w07p7N.js"></script>
+  <link rel="stylesheet" crossorigin href="./assets/index-UtTNNXei.css">
 </head>
 <body>
 <div id="loading">Loading Mount Hood…</div>
@@ -10,7 +10,9 @@
 <div class="actions"><button id="options" aria-label="Display settings" title="Display settings"><svg viewBox="0 0 24 24"><path d="M4 7h6m4 0h6M4 17h10m4 0h2"/><circle cx="12" cy="7" r="2"/><circle cx="16" cy="17" r="2"/></svg></button><button id="help" title="Controls" aria-label="Help">?</button></div>
 </header>
 <aside id="panel" hidden><b>Display</b><label>Terrain quality<select id="quality"><option>Low</option><option selected>Medium</option><option>High</option></select></label><label>Buildings<input type="checkbox" id="buildings" checked></label><label>Runs & boundaries<input type="checkbox" id="trails"></label><label>3D forest<input type="checkbox" id="forest" checked></label><label>Summit marker<input type="checkbox" id="pin" checked></label><label>Feet<input type="checkbox" id="feet"></label></aside>
-<aside id="guide" hidden><b>Explore the mountain</b><p>Drag to orbit. Scroll or pinch to zoom. Right-drag to pan.</p><p>Fly with WASD, drag to look, Q / E to descend or climb. Hold Shift for speed.</p><p>Press R to reset the view. Click N to face grid north.</p><small>Elevation · Oregon DOGAMI<br>Imagery · USDA NAIP 2020<br>Map data © OpenStreetMap contributors<br>Winter appearance simulated</small></aside>
+<aside id="keys" hidden><button id="hideKeys" aria-label="Hide key guide">×</button>
+<b>Camera</b><div><kbd>WASD / ↑←↓→</kbd> Pan</div><div><kbd>Shift</kbd> 3× speed</div><div><kbd>Z X / + −</kbd> Zoom</div><div><kbd>Q E</kbd> Orbit</div><div><kbd>R F</kbd> Tilt</div><div><kbd>N</kbd> North</div></aside>
+<aside id="guide" hidden><b>Explore the mountain</b><p>Drag to orbit. Right-drag to pan. Fly lets you pan with a single drag. Scroll or pinch to zoom toward the pointer.</p><p>Combine movement, orbit and tilt keys in either mode. Click ↺ to reset.</p><button id="showKeys">Show key guide</button><small>Elevation · Oregon DOGAMI<br>Imagery · USDA NAIP 2020<br>Map data © OpenStreetMap contributors<br>Winter appearance simulated</small></aside>
 <div id="summit">Mount Hood <em>3,427 m</em></div>
 <div id="legend" hidden><b>Downhill runs</b> <span style="color:#60edac">● Easy</span> <span style="color:#8cbfff">■ Intermediate</span> ◆ Advanced · ◆◆ Expert (dashed)<br>Red dashed boundary · Purple unrated · Map estimates only</div><nav><button id="north" title="Face north">N<svg viewBox="0 0 24 24"><path fill="#f4d17a" stroke="none" d="M12 1 5 21l7-5 7 5Z"/></svg></button><button id="plus" aria-label="Zoom in">+</button><button id="minus" aria-label="Zoom out">−</button><button id="reset" title="Reset view" aria-label="Reset view">↺</button></nav>
 <footer><div class="stats"><small>CAMERA ELEVATION</small><strong id="alt"></strong><span id="agl"></span></div>

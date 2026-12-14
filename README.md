@@ -4,7 +4,22 @@
 
 Independent implementation with Three.js, TypeScript and Vite. The 32.768 km square includes the volcano and surrounding valleys. No remote raster requests or API key. About 25 MB for the base plus 3–6 MB per streamed area. WebGL 2 required.
 
-Drag to orbit, wheel to zoom and right-drag to pan. Use Fly and WASD with Q/E for altitude and Shift for speed. R restores the selected view. Select a camera location from the top menu. Display controls include mesh quality, 3D forest, summit marker and units.
+## Camera
+
+The camera looks at the rendered terrain. Orbit uses drag to rotate and right-drag to pan. Fly makes a single drag pan. Scroll or pinch toward the cursor. The reset arrow restores the bookmark. Hide the guide with × and bring it back with ? → Show key guide.
+
+| Keys | Action |
+| --- | --- |
+| WASD or arrows | Pan on the horizontal plane at 0.8 × focus distance per second, following the terrain |
+| Shift | Triple pan speed |
+| Z or + / X or − | Halve / double the distance per second along the viewing ray |
+| Q / E | Orbit left / right at 90° per second |
+| R / F | Tilt up / down at 45° per second |
+| N | Face grid north |
+
+Combine keys to steer. Movement eases over a fraction of a second. Tab changes clear input immediately. Zoom is bounded to 2–60,000 m with a 3 m ground clearance taking priority. The closest flat-ground view is 3 m straight down. Looking uphill allows a view up to 14° above horizontal. The target stays inside the 32.768 km terrain square. Beyond that square the camera uses edge height for clearance. There is no building collision. Mesh changes during streaming can slightly shift focus elevation.
+
+Run `node tests/camera.mjs` on Node 24 for deterministic camera checks.
 
 ## Build
 

@@ -13,8 +13,12 @@ async function init(){
  document.body.append(renderer.domElement)
  const scene=new T.Scene()
  const [map,views]=await Promise.all([terrain(),fetch(file('views.json')).then(r=>r.json() as Promise<View[]>)])
- const rig=cameraRig(renderer.domElement,map.height),cam=rig.eye
+ const rig=cameraRig(renderer.domElement,map.surface),cam=rig.eye
  scene.add(sky(),map.group)
+ const hints=$('keys')
+ hints.hidden=localStorage.getItem('hide-keys')==='yes'||innerWidth<760
+ $('hideKeys').onclick=()=>{hints.hidden=true;localStorage.setItem('hide-keys','yes')}
+ $('showKeys').onclick=()=>{hints.hidden=false;localStorage.removeItem('hide-keys');close()}
  const view=choice('view'),quality=choice('quality')
  views.forEach(([name],i)=>view.add(new Option(name,String(i))))
  const index=Number(location.hash.slice(1))
@@ -32,7 +36,7 @@ async function init(){
  }
  function close(){$('panel').hidden=$('guide').hidden=true}
  renderer.domElement.onpointerdown=close
- addEventListener('keydown',e=>{if(e.code==='KeyR')go();if(e.key==='Escape'){close();mode(false)}})
+ addEventListener('keydown',e=>{if(e.key==='Escape'){close();mode(false)}})
  function resize(){
    renderer.setPixelRatio(Math.min(devicePixelRatio,[1,1.45,2][quality.selectedIndex]))
    renderer.setSize(innerWidth,innerHeight)
@@ -53,21 +57,21 @@ async function init(){
    if(key===prev)return
    prev=key
    const cell=[Math.round(p.x/300),Math.round(p.z/300),q,map.local.revision].join()
-   if(grid!==cell){map.update(p,q);grid=cell}
-   woods.trees.visible=checked('forest')&&p.y-map.height(p.x,p.z)<1800
+   if(grid!==cell){map.update(p,q);rig.align();grid=cell}
+   woods.trees.visible=checked('forest')&&p.y-map.surface(p.x,p.z)<1800
    if(woods.trees.visible)woods.update(p,q,map.local.revision)
    town.visible=checked('buildings')
    ski.show(checked('trails'),cam,map.local.revision)
    $('legend').hidden=!checked('trails')
    renderer.render(scene,cam)
-   $('alt').textContent=fmt(p.y);$('agl').textContent=fmt(p.y-map.height(p.x,p.z))+' above ground'
+   $('alt').textContent=fmt(p.y);$('agl').textContent=fmt(p.y-map.surface(p.x,p.z))+' above ground'
    $('loc').textContent='10T  '+Math.round(602112+p.x)+' E  '+Math.round(5021184-p.z)+' N'
    const a=peak.clone().project(cam)
    $('summit').hidden=!checked('pin')||a.z>1||a.z<0||Math.abs(a.x)>.78||a.y>.56||a.y<-.75
    $('summit').style.left=(a.x+1)*50+'%';$('summit').style.top=(1-a.y)*50+'%'
    $('summit').querySelector('em')!.textContent=fmt(3427.037)
-   const f=cam.getWorldDirection(new T.Vector3())
-   $('north').querySelector('svg')!.style.transform='rotate('+Math.atan2(-f.x,-f.z)+'rad)'
+
+   $('north').querySelector('svg')!.style.transform='rotate('+rig.bearing()+'rad)'
    $('loading').hidden=true
  }
  frame(t)

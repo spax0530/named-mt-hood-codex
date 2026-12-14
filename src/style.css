@@ -15,3 +15,10 @@ option,aside select{background:#102940}aside{right:3%;top:88px;padding:22px;widt
 .trail{transform:translate(-50%,-50%);font-weight:600}#legend{left:3%;bottom:108px;font-size:11px;max-width:75vw}#legend b{display:block}
 #osm{position:fixed;bottom:4px;right:3%;z-index:3;color:white;text-decoration:none;font:10px system-ui;text-shadow:0 1px 3px #012}
 #panel{max-height:calc(100dvh - 120px);overflow-y:auto}
+#keys{left:3%;top:99px;padding:12px 15px;width:178px;font-size:12px;border-radius:14px;background:#0e263ec9;pointer-events:none}
+#keys div{display:flex;justify-content:space-between;align-items:center;margin-top:5px;color:#deebf9}
+#keys kbd{font:600 12px system-ui;color:#f7d687;letter-spacing:.6px}
+#hideKeys{position:absolute;top:5px;right:6px;width:32px;height:32px;font-size:17px}
+#showKeys{width:auto;border-radius:8px;background:#f6d47f;color:#10263a;padding:6px 10px;font:600 13px system-ui;margin:8px 0 12px;height:auto}
+#guide{max-height:calc(100dvh - 115px);overflow:auto}
+@media(max-height:520px){#keys{top:65px;padding:8px 12px}#keys div{margin-top:0}}
