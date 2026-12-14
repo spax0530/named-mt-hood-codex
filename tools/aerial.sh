@@ -1,0 +1,1 @@
+curl -fsSL --retry 2 'https://imagery.oregonexplorer.info/arcgis/rest/services/NAIP_2020/NAIP_2020_WM/ImageServer/exportImage?bbox=585728,5004800,618496,5037568&bboxSR=32610&imageSR=32610&size=4096,4096&format=jpg&bandIds=0,1,2&f=image' -o naip.jpg

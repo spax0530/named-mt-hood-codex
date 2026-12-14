@@ -1,0 +1,17 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Mount Hood · Winter Atlas</title></head>
+<body>
+<div id="loading">Loading Mount Hood…</div>
+<header>
+<div class="brand"><svg width="46" height="33" viewBox="0 0 46 33" fill="none" stroke="#f4d17a" stroke-width="2.6" stroke-linejoin="round"><path d="M2 28 19 4l7 11 5-6 13 19H2Zm11 0 7-10 4 6 4-5 7 9"/></svg><div>Mount Hood<small>WINTER ATLAS</small></div></div>
+<label class="select"><svg viewBox="0 0 24 24"><path d="M19 10c0 5-7 11-7 11s-7-6-7-11a7 7 0 1 1 14 0Z"/><circle cx="12" cy="10" r="2.5"/></svg><select id="view" aria-label="Jump to resort or viewpoint"></select><span>⌄</span></label>
+<div class="actions"><button id="options" aria-label="Display settings" title="Display settings"><svg viewBox="0 0 24 24"><path d="M4 7h6m4 0h6M4 17h10m4 0h2"/><circle cx="12" cy="7" r="2"/><circle cx="16" cy="17" r="2"/></svg></button><button id="help" title="Controls" aria-label="Help">?</button></div>
+</header>
+<aside id="panel" hidden><b>Display</b><label>Terrain quality<select id="quality"><option>Low</option><option selected>Medium</option><option>High</option></select></label><label>3D forest<input type="checkbox" id="forest" checked></label><label>Summit marker<input type="checkbox" id="pin" checked></label><label>Feet<input type="checkbox" id="feet"></label></aside>
+<aside id="guide" hidden><b>Explore the mountain</b><p>Drag to orbit. Scroll or pinch to zoom. Right-drag to pan.</p><p>Fly with WASD, drag to look, Q / E to descend or climb. Hold Shift for speed.</p><p>Press R to reset the view. Click N to face grid north.</p><small>Elevation · Oregon DOGAMI<br>Imagery · USDA NAIP 2020<br>Winter appearance simulated</small></aside>
+<div id="summit">Mount Hood <em>3,427 m</em></div>
+<nav><button id="north" title="Face north">N<svg viewBox="0 0 24 24"><path fill="#f4d17a" stroke="none" d="M12 1 5 21l7-5 7 5Z"/></svg></button><button id="plus" aria-label="Zoom in">+</button><button id="minus" aria-label="Zoom out">−</button><button id="reset" title="Reset view" aria-label="Reset view">↺</button></nav>
+<footer><div class="stats"><small>CAMERA ELEVATION</small><strong id="alt"></strong><span id="agl"></span></div>
+<div class="modes"><button id="orbit" class="active">Orbit</button><button id="fly">Fly</button></div>
+<div class="coords"><b id="loc"></b><small>OREGON &nbsp; / &nbsp; 1:1 SCALE</small></div></footer>
+<script type="module" src="/src/main.ts"></script></body></html>
