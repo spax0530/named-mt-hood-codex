@@ -53,3 +53,7 @@ python tools/detail.py
 python tools/structures.py
 npm run build
 ```
+
+## Live review of b85fb0b
+
+Checked the south face, summit, Government Camp, town center, Timberline and Meadows in Chromium. Tested all three detail settings, flight, orbit, feet and trail display. The Magic Mile photo looks up from much lower than the overview. Snow and rock transitions still differ. The town roof silhouettes and repetitive windows need further work. The Meadows base has the parking area downhill from the lodges, but lift infrastructure is absent. The Timberline camera looked down too far to show the skyline. Follow-up changes lower the camera and add approximate dormers, chimney and glazing from the winter reference. Visual comparisons use different viewpoints and are not photogrammetric checks.

@@ -1,10 +1,10 @@
 import * as T from 'three'
 import {OrbitControls} from 'three/addons/controls/OrbitControls.js'
-export type View=[string,number,number,number,number,number]
+export type View=[string,number,number,number,number,number,number?]
 export function cameraRig(canvas:HTMLCanvasElement,ground:(x:number,z:number)=>number){
  const eye=new T.PerspectiveCamera(42,1,.6,75000)
  const orbit=new OrbitControls(eye,canvas)
- orbit.minDistance=6;orbit.maxDistance=21500;orbit.maxPolarAngle=1.55
+ orbit.minDistance=6;orbit.maxDistance=21500;orbit.maxPolarAngle=1.78
  const keys=new Set<string>(),rot=new T.Euler(0,0,0,'YXZ')
  let flying=false
  const rad=Math.PI/180
@@ -17,9 +17,9 @@ export function cameraRig(canvas:HTMLCanvasElement,ground:(x:number,z:number)=>n
    }
    flying=f;orbit.enabled=!f
  }
- function jump([,x,z,r,a,e]:View){
+ function jump([,x,z,r,a,e,aim]:View){
    mode(false)
-   orbit.target.set(x,x===0&&r>4000?2350:ground(x,z),z)
+   orbit.target.set(x,aim??(x===0&&r>4000?2350:ground(x,z)),z)
    eye.position.copy(orbit.target).add(new T.Vector3(Math.sin(a*rad)*Math.cos(e*rad),Math.sin(e*rad),-Math.cos(a*rad)*Math.cos(e*rad)).multiplyScalar(r))
    orbit.update()
  }

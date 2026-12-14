@@ -72,5 +72,27 @@ export async function buildings(){
  for(const [geometry,y,m] of [[new T.CylinderGeometry(1.3,1.45,3.8,6),1833,lantern],[new T.ConeGeometry(1.9,1.6,6),1835.6,cap]] as const){
    const mesh=new T.Mesh(geometry,m);mesh.position.set(-1123,y,630);group.add(mesh)
  }
+ // Timberline's roof windows and masonry stack, aligned to the fitted wing axes.
+ const timber=new T.MeshBasicMaterial({color:0x796350})
+ const glass=new T.MeshBasicMaterial({color:0x34475b})
+ const snow=new T.MeshBasicMaterial({color:0xc0d3e8})
+ function part(parent:T.Object3D,mat:T.Material,x:number,y:number,z:number,w:number,h:number,d:number){
+   const obj=new T.Mesh(new T.BoxGeometry(w,h,d),mat)
+   obj.position.set(x,y,z);parent.add(obj);return obj
+ }
+ function dormer(x:number,y:number,z:number,angle:number){
+   const window=new T.Group()
+   window.position.set(x,y,z);window.rotation.y=angle;group.add(window)
+   part(window,timber,0,0,0,3.6,3.2,4.8)
+   part(window,glass,0,.15,2.42,2.95,2.1,.1)
+   part(window,timber,0,0,2.5,.18,2.6,.13)
+   part(window,snow,0,1.6,.1,4.3,.48,5.5).rotation.x=.15
+ }
+ for(const x of [-1177,-1152,-1145])dormer(x,1823.7,640.4-(x+1137)*.25,.245)
+ for(const x of [-1108,-1102])dormer(x,1823.7,636+(x+1119)+6.4,-.785)
+ part(group,lantern,-1165,1826,643,3.1,10,3.5).rotation.y=.245
+ part(group,snow,-1165,1831,643,3.5,.42,3.9).rotation.y=.245
+ part(group,glass,-1126,1820.8,651.4,6,2.6,.5)
+ part(group,snow,-1126,1822.4,651.4,6.6,.48,1.6)
  return group
 }
