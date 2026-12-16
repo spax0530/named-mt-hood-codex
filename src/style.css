@@ -70,3 +70,40 @@ body:has(#runInfo:not([hidden])) :is(#legend,#keys,#liftMenu),body:has(#finder:n
 .trail{white-space:nowrap}#moreRuns{border-radius:20px;color:#10263a;background:#f5d078;width:100%;font:bold 13px system-ui;margin-top:10px;height:34px}
 #tabs{flex-shrink:0}#matches{min-height:0}#finder input{flex-shrink:0}
 @media(max-width:760px){#runInfo{max-height:35dvh}#runInfo .star{height:32px}#runBody svg{display:block;width:100%;height:auto;max-height:60px}}
+#analyze{width:auto;padding:0 15px;font:bold 14px system-ui;border-radius:24px}
+#analyze:disabled{opacity:.58}body:has(#analysis:not([hidden])) #analyze{color:#10263a;background:#f5d078}
+#analysis{padding:15px 18px;z-index:5;max-height:calc(100dvh - 175px);overflow:auto;background:#0d243cf2;font-size:12px}
+#analysis>b{font-size:16px}#exitAnalysis{position:absolute;top:6px;right:5px}
+#analysis input,#analysis select{width:100%;margin:0;display:block}
+#analysis input[type=date],#layer{border:1px solid #ffffff42;background:#203b56;color:white;font:600 14px system-ui;border-radius:8px;padding:7px;margin-top:8px;color-scheme:dark}
+#analysis label{margin-top:7px;align-items:center}
+#analysis :is(output,strong){color:#ffdb86;font-size:13px}
+#analysis #opacity{width:65%}#gradient{height:8px;margin-top:14px;border-radius:6px}
+.ends,.angles{display:flex;justify-content:space-between;gap:8px}
+#modelNote,.ends{color:#c6d7e7;font-size:11px}
+#modelResult{color:#ffda86;font-weight:bold;margin-top:9px}
+.angles button{flex:1;font:600 12px system-ui;background:#ffffff15;border-radius:16px;height:30px;margin:10px 0}
+#analysis a{color:#b2e5ff}#analysis small{float:right;line-height:2}
+body:has(#analysis:not([hidden])) :is(#legend,nav,#keys){display:none}
+body:has(#analysis:not([hidden])) #liftMenu{top:90px}
+@media(max-width:760px){
+ #analyze{font-size:11px;padding:0 9px}.select{left:36%}.select select{width:138px;padding:9px 14px}.select span{display:none}
+ #analysis{top:62px;max-height:42dvh;width:220px;right:2%;padding:10px 14px}
+ #analysis small{float:none;display:block}
+ body:has(#analysis:not([hidden])) #liftMenu{top:62px;left:2%}
+ body:has(#analysis:not([hidden])) #explore{width:104px;font-size:10px;gap:2px}
+ body:has(#analysis:not([hidden])) #liftMenu :is(svg,select){display:none}
+}
+#compact{font-weight:650;font-size:15px;width:auto;height:25px;border-radius:6px;display:block;padding:0}
+#compact:after{content:' −';color:#ffda86}#analysis.compact #compact:after{content:' +'}
+#analysis.compact>:not(#compact,#exitAnalysis,#layer,#modelResult,#gradient,.ends){display:none}
+#analysis [hidden]{display:none!important}#analysis label[for=cloud][hidden]{display:none!important}
+@media(max-width:760px){
+ #analysis.compact{width:94%;right:3%;padding:7px 11px}
+ #analysis.compact #compact{font-size:12px}
+ #analysis.compact #layer{position:absolute;right:42px;top:6px;width:46%;font-size:12px;padding:4px}
+ #analysis.compact #modelResult{margin:2px 0}
+ #analysis.compact #gradient{margin-top:8px;height:4px}
+ body:has(#analysis.compact:not([hidden])) #liftMenu{top:180px}
+ body:has(#analysis:not([hidden])) #runInfo{max-height:30dvh}
+}

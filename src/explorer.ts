@@ -17,8 +17,9 @@ export async function explorer(paths:[number,string,string,number[][]][],views:V
    const axis=(k:number)=>points.map(p=>p[k])
    const x=axis(0),z=axis(1),w=Math.max(...x)-Math.min(...x),h=Math.max(...z)-Math.min(...z)
    const phone=innerWidth<=760||innerHeight<=580
-   const range=radius||Math.max(220,w*(phone?2.25:1.95)*innerHeight/(phone?innerWidth:innerWidth-425),h*(phone?3.8:2.22))
-   return [name,Math.min(...x)+w/2-(phone?0:range*111/innerHeight),Math.min(...z)+h/2+(phone?range*.122:0),range,180,radius?42:62]
+   const dual=!byId('analysis').hidden&&!phone
+   const range=radius||Math.max(220,w*(phone?2.25:1.95)*innerHeight/(phone?innerWidth:innerWidth-(dual?630:425)),h*(phone?3.8:2.22))
+   return [name,Math.min(...x)+w/2-(phone?0:range*(dual?18:111)/innerHeight),Math.min(...z)+h/2+(phone?range*.086:0),range,180,radius?42:62]
  }
  for(const r of runs){
    for(const key of Object.keys(r.ways))byWay.set(+key,r)

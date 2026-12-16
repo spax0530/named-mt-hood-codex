@@ -30,7 +30,32 @@ export async function terrain(){
    return d>=edge?a:T.MathUtils.lerp(peak(.5+x/width,.5+(z+center)/width),a,T.MathUtils.smoothstep(d,edge*.88,edge))
  }
  const shadeMap={value:null as T.Texture|null},lightMatrix={value:new T.Matrix4()},hasShade={value:false}
- const mat=new T.ShaderMaterial({uniforms:{shadeMap,lightMatrix,hasShade,...local.uniforms,land:{value:range},ice:{value:ice}},vertexShader:`
+ // A regional shadow mask for context. Run samples use the finer offline horizon table.
+ const pixels=new Uint8Array(384*384)
+ const shadow=new T.DataTexture(pixels,384,384,T.RedFormat)
+ shadow.magFilter=shadow.minFilter=T.LinearFilter;shadow.needsUpdate=true
+ const solar={value:-1},direction={value:new T.Vector3()}
+ let lastSun=''
+ function sun(az:number,alt:number,strength:number){
+   solar.value=strength
+   if(strength<0||lastSun===az+','+alt)return
+   lastSun=az+','+alt
+   const a=(az-.95)*Math.PI/180,b=alt*Math.PI/180
+   const dx=Math.sin(a),dz=-Math.cos(a),rise=Math.tan(b)
+   direction.value.set(dx*Math.cos(b),Math.sin(b),dz*Math.cos(b))
+   for(let j=0;j<384;j++)for(let i=0;i<384;i++){
+     const u=.5+(i*16-504)/extent,v=.5+(j*16-3576)/extent
+     const start=base(u,v)+1
+     let lit=255
+     for(let d=32;d<=11500;d+=Math.max(24,d*.08)){
+       if(start+d*rise>3500)break
+       if(base(u+dx*d/extent,v+dz*d/extent)>start+d*rise){lit=0;break}
+     }
+     pixels[j*384+i]=lit
+   }
+   shadow.needsUpdate=true
+ }
+ const mat=new T.ShaderMaterial({uniforms:{solar,direction,solarMask:{value:shadow},shadeMap,lightMatrix,hasShade,...local.uniforms,land:{value:range},ice:{value:ice}},vertexShader:`
  varying vec3 point;
  void main(){point=position;gl_Position=projectionMatrix*viewMatrix*vec4(position,1.);}
  `,fragmentShader:`
@@ -39,6 +64,7 @@ export async function terrain(){
  uniform bool hasShade;
  uniform mat4 lightMatrix;
  ${local.declarations}
+ uniform sampler2D solarMask; uniform vec3 direction; uniform float solar;
  float hash(vec2 p){vec3 p3=fract(vec3(p.xyx)*.1031);p3+=dot(p3,p3.yzx+33.33);return fract((p3.x+p3.y)*p3.z);}
  void main(){
   vec2 p=point.xz, q=p+vec2(0.,${center}.);
@@ -57,6 +83,14 @@ export async function terrain(){
       }
       c*=mix(vec3(1.),vec3(.34,.48,.65),fade*shadow/9.);
     }
+  }
+  if(solar>=0.){
+    vec2 st=(p+vec2(512.,3584.))/6144.;
+    float region=1.-smoothstep(.45,.5,max(abs(st.x-.5),abs(st.y-.5)));
+    vec3 normal=normalize(cross(dFdx(point),dFdy(point)));
+    if(normal.y<0.)normal=-normal;
+    float beam=texture2D(solarMask,st).r*max(0.,dot(normal,direction))*solar;
+    c*=mix(vec3(1.),vec3(.38,.5,.69)+beam*vec3(1.,.84,.58),region);
   }
   float grain=hash(floor(p*3.))-.5;
   c*=1.+grain*.12*(1.-smoothstep(150.,1600.,dist));
@@ -140,5 +174,5 @@ export async function terrain(){
    lightMatrix.value.multiplyMatrices(light.projectionMatrix,light.matrixWorldInverse)
    shadeMap.value=atlas.depthTexture;hasShade.value=true
  }
- return {group,height,surface,update,local,shadows}
+ return {sun,group,height,surface,update,local,shadows}
 }

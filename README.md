@@ -66,3 +66,11 @@ Run `python tools/runs.py` with NumPy from the project root, then `node tests/ru
 ### Phase 2 plan
 
 Add a public Methodology page alongside the terrain analysis tools. Include a diagram from source data to segments to estimates, an interactive slope and elevation chart, a sun and shadow timeline, a wind exposure diagram, limitations and validation results. Distinguish measurements from models and show gaps. No weather scores are published in Phase 1.
+
+## Phase 2 · Meadows terrain
+
+Open [Layers](https://spax0530.github.io/named-mt-hood-codex/#analysis) and select a mapped trail. Choose direct sun, first light, daily sun, wind, elevation, slope, aspect, canopy, ridge relief or lift distance. Adjust opacity or switch between the overhead and oblique cameras. Tap the terrain heading to collapse the controls. The map’s **How it works** link opens [Methodology](https://spax0530.github.io/named-mt-hood-codex/methodology.html) with the run and scenario inputs.
+
+Rebuild the terrain table with Python, NumPy and SciPy using `python tools/segments.py` from the root. This also refreshes the Phase 1 run catalog. Run `node tests/physics.mjs` on Node 24, the Phase 1 checks, then `npm run build`. The map loads analysis data on demand. Both pages use the same solar and wind functions in src/physics.ts. No weather service, account or API key is required.
+
+For a game port, gunzip public/data/detail/segments.dat to JSON. The index maps OSM way ID to first row, count and horizontal step in meters, ordered along the original way. Coordinates use the existing UTM origin, with positive z south. Curvature is a discrete Laplacian in inverse meters. The nearest lift base index refers to the order of lines in lifts.json. Read the two 72-bin arrays in half degrees from true north clockwise. Canopy null means unavailable. Regenerate if ways or lift ordering change.

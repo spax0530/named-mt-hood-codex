@@ -1,3 +1,4 @@
+import type {analysis} from './analysis'
 import * as T from 'three'
 import {explorer,symbols} from './explorer'
 import type {View} from './camera'
@@ -5,7 +6,7 @@ import {packed} from './buildings'
 type Path=[number,string,string,number[][]]
 type MapData={trails:Path[],bounds:[number,string,number[][]][]}
 const colors:Record<string,number>={park:0xff8420,easy:0x008456,novice:0x008456,intermediate:0x146aef,advanced:0x171f2a,expert:0x10141c,extreme:0x10141c,freeride:0x10141c}
-export async function resorts(ground:(x:number,z:number)=>number,canvas:HTMLCanvasElement,camera:T.Camera,views:View[],go:(v:View,i:number)=>void,lift:(i:number)=>void,riding:()=>boolean){
+export async function resorts(lab:ReturnType<typeof analysis>,ground:(x:number,z:number)=>number,canvas:HTMLCanvasElement,camera:T.Camera,views:View[],go:(v:View,i:number)=>void,lift:(i:number)=>void,riding:()=>boolean){
  const {trails,bounds}:MapData=await packed('trails')
  const ui=await explorer(trails,views,go,lift)
  const overlay=new T.Group()
@@ -30,17 +31,17 @@ export async function resorts(ground:(x:number,z:number)=>number,canvas:HTMLCanv
  })
  let revision="",version=-1
  function draw(rev:string){
-   if(rev===revision&&version===ui.version)return
+   if(rev+lab.version===revision&&version===ui.version)return
    version=ui.version;owners.length=0
    for(const {el} of labels.values())el.remove()
    labels.clear()
-   revision=rev
+   revision=rev+lab.version;material.opacity=lab.opacity
    const points:number[]=[],rgb:number[]=[]
    function line(name:string,d:string,path:number[][],id=0){
      const run=ui.byWay.get(id),chosen=!!run&&run===ui.selected
      if(run){name=run.name;d=run.ways[id]}
      if(!chosen&&d!=='boundary'&&!ui.matches(d))return
-     const boundary=d==='boundary',width=chosen?8:boundary?2.7:3.2,color=new T.Color(chosen?0xffb415:boundary?0xd94432:colors[d]??0x8462b5)
+     const boundary=d==='boundary',width=lab.active&&run?(chosen?11:ui.selected?5:11):chosen?8:boundary?2.7:3.2,color=new T.Color(chosen?0xffb415:boundary?0xd94432:colors[d]??0x8462b5)
      let dist=0
      for(let i=1;i<path.length;i++){
        const [x,z]=path[i-1],[u,v]=path[i],l=Math.hypot(u-x,v-z)
@@ -48,7 +49,8 @@ export async function resorts(ground:(x:number,z:number)=>number,canvas:HTMLCanv
        const n=Math.ceil(l/4),dx=(v-z)*width/l,dz=(x-u)*width/l
        for(let j=0;j<n;j++){
          dist+=l/n
-         if(!chosen&&(boundary||['expert','extreme','freeride'].includes(d))&&dist%30<10)continue
+         if(lab.active&&run)color.setHex(lab.color(id,dist-l/n/2))
+         if(!chosen&&(boundary||!lab.active&&['expert','extreme','freeride'].includes(d))&&dist%30<10)continue
          owners.push(id,id)
          for(const k of [0,1,2,2,1,3]){
            const t=(j+(k>>1))/n,side=k%2?1:-1
@@ -91,6 +93,8 @@ export async function resorts(ground:(x:number,z:number)=>number,canvas:HTMLCanv
      const p=pos.clone().project(cam)
      if(Math.abs(p.x)>.8||Math.abs(p.y)>.66||Math.abs(p.z)>1)continue
      const x=(p.x+1)*innerWidth*.5,y=(1-p.y)*innerHeight*.5
+     const panel=document.getElementById('analysis')!
+     if(!panel.hidden&&x>innerWidth-350&&y<(panel.classList.contains('compact')?200:550)&&!el.classList.contains('picked'))continue
      if((!document.getElementById('runInfo')!.hidden&&(innerWidth>=760?x<innerWidth*.03+380:y>innerHeight*.62))||(x<245&&y<195))continue
      const width=10+(el.textContent?.length??0)*3.9
      if(x<width+6||x+width>innerWidth-6||occupied.some(([a,b,w])=>Math.abs(a-x)<width+w+8&&Math.abs(b-y)<34))continue

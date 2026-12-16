@@ -1,3 +1,4 @@
+import {analysis} from './analysis'
 import {composite} from './composite'
 import {meadows} from './lifts'
 import './style.css'
@@ -28,14 +29,19 @@ async function init(){
  views.forEach(([name],i)=>view.add(new Option(name,String(i))))
  const hash=location.hash
  const initialLift=location.hash.match(/^#lift-([0-9])$/)
- const index=initialLift||hash.startsWith('#run-')||hash==='#meadows'?4:Number(location.hash.slice(1))
+ const index=initialLift||hash.startsWith('#run-')||hash==='#meadows'||hash==='#analysis'?4:Number(location.hash.slice(1))
  view.selectedIndex=views[index]?index:0
  const mode=(fly:boolean)=>{
   lifts?.leave();rig.mode(fly);$('orbit').classList.toggle('active',!fly);$('fly').classList.toggle('active',fly)
  }
  let ski:Awaited<ReturnType<typeof resorts>>|undefined
  let lifts:Awaited<ReturnType<typeof meadows>>|undefined
- function go(){ski?.ui.clear();lifts?.hide();mode(false);rig.jump(views[view.selectedIndex]);history.replaceState(null,'','#'+view.selectedIndex);view.blur()}
+ const lab=analysis(flat=>{
+   ski?.ui.clear();lifts?.hide();mode(false);view.value='4'
+   rig.travel(['Meadows',2700,-470,Math.max(flat?5250:6200,6900*innerHeight/innerWidth),180,flat?90:57])
+   history.replaceState(null,'','#analysis')
+ },map.sun)
+ function go(){lab.close();ski?.ui.clear();lifts?.hide();mode(false);rig.jump(views[view.selectedIndex]);history.replaceState(null,'','#'+view.selectedIndex);view.blur()}
  let autoMap=true
  $('trails').addEventListener('change',()=>autoMap=false)
  view.onchange=()=>{if(autoMap)($('trails') as HTMLInputElement).checked=view.value==='4';go()};$('reset').onclick=go;go()
@@ -70,16 +76,18 @@ async function init(){
    }).then(m=>{lifts=m;layers++;if(initialLift&&choice('view').value==='4')m.show(Number(initialLift[1]),true)}).catch(e=>unavailable('lifts',e))
    woodland(map.height,map.local.crown).then(w=>{woods=w;scene.add(w.trees);layers++}).catch(e=>unavailable('forest',e))
    buildings().then(b=>{town=b;scene.add(b);layers++}).catch(e=>unavailable('buildings',e))
-   resorts(map.surface,renderer.domElement,cam,views,(v,i)=>{
-     lifts?.hide();mode(false);view.value=String(i);rig.travel(v)
+   resorts(lab,map.surface,renderer.domElement,cam,views,(v,i)=>{
+     if(i!==4)lab.close();lifts?.hide();mode(false);view.value=String(i);rig.travel(v)
      history.replaceState(null,'',v[0]==='Meadows'?'#meadows':'#'+i)
    },i=>void ready.then(()=>lifts?.show(i,true)),()=>!!lifts?.riding).then(r=>{
      ski=r;scene.add(r.overlay);layers++
+     $('analyze').removeAttribute('disabled')
+     if(hash==='#analysis'&&view.value==='4')void lab.open()
      ;($('explore') as HTMLButtonElement).disabled=false
      if(view.value==='4'&&!initialLift){if(autoMap)($('trails') as HTMLInputElement).checked=true;r.ui.initial(hash)}
    }).catch(e=>unavailable('trails',e))
  }
- window.addEventListener('liftselect',()=>ski?.ui.clear())
+ window.addEventListener('liftselect',()=>{lab.close();ski?.ui.clear()})
  const peak=new T.Vector3(1,map.height(1,-4089),-4089)
  let t=performance.now(),prev='',grid=''
  const fmt=(h:number)=>Math.round(h*(checked('feet')?3.28084:1)).toLocaleString('en-US')+(checked('feet')?' ft':' m')
@@ -91,7 +99,8 @@ async function init(){
    const cell=[Math.round(p.x/300),Math.round(p.z/300),q,map.local.revision].join()
    if(grid!==cell){map.update(p,q);if(!lifts?.riding)rig.align();grid=cell}
    const moving=lifts?.frame(now,map.local.revision,checked('lifts'),checked('buildings'))
-   const key=[ski?.ui.version,checked("lifts"),layers,checked('buildings'),checked('trails'),map.local.revision,...p.toArray().map(n=>n.toFixed(3)),...cam.quaternion.toArray().map(n=>n.toFixed(6)),q,innerWidth,innerHeight,checked('pin'),checked('forest'),checked('feet')].join()
+   lab.select(ski?.ui.selected)
+   const key=[lab.version,ski?.ui.version,checked("lifts"),layers,checked('buildings'),checked('trails'),map.local.revision,...p.toArray().map(n=>n.toFixed(3)),...cam.quaternion.toArray().map(n=>n.toFixed(6)),q,innerWidth,innerHeight,checked('pin'),checked('forest'),checked('feet')].join()
    if(key===prev&&!moving)return
    prev=key
    if(woods)woods.trees.visible=checked('forest')&&p.y-map.surface(p.x,p.z)<1350
