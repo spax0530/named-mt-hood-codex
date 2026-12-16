@@ -12,7 +12,9 @@ export function cameraRig(canvas:HTMLCanvasElement,ground:(x:number,z:number)=>n
  const keys=new Set<string>(),velocity=[0,0,0,0,0]
  let yaw=0,fly=false,boost=1
  const pointers=new Map<number,T.Vector2>()
+ let flight:((now:number)=>boolean)|undefined
  function stop(){
+   flight=undefined
    keys.clear();velocity.fill(0);boost=1;pointers.clear()
  }
  function align(){
@@ -42,7 +44,7 @@ export function cameraRig(canvas:HTMLCanvasElement,ground:(x:number,z:number)=>n
    offset.y=Math.max(y-ground(target.x,target.z),-Math.tan(14*rad)*Math.hypot(offset.x,offset.z))
    align()
  }
- function zoom(factor:number){
+ function zoom(factor:number){flight=undefined;
    // Stop at the first clearance constraint along this ray. Never pivot a keyboard zoom.
    const r=offset.length(),k=clamp(r*factor,2,60000)/r
    const safe=(t:number)=>target.y+offset.y*t>=ground(target.x+offset.x*t,target.z+offset.z*t)+3
@@ -95,14 +97,29 @@ export function cameraRig(canvas:HTMLCanvasElement,ground:(x:number,z:number)=>n
    }
    align()
  }
- function north(){velocity[2]=0;rotate(-yaw,0)}
+ function travel(view:View){
+   const from=target.clone(),startYaw=yaw,dist=offset.length(),pitch=Math.atan2(offset.y,Math.hypot(offset.x,offset.z))
+   jump(view)
+   const to=target.clone(),endPitch=Math.atan2(offset.y,Math.hypot(offset.x,offset.z)),range=offset.length()
+   const angle=Math.atan2(Math.sin(yaw-startYaw),Math.cos(yaw-startYaw))
+   const start=performance.now(),arc=from.distanceTo(to)*.48
+   flight=now=>{
+     const t=clamp((now-start)/900,0,1),u=t*t*(3-2*t)
+     target.lerpVectors(from,to,u);yaw=startYaw+angle*u
+     const a=pitch+(endPitch-pitch)*u,r=dist+(range-dist)*u
+     offset.set(Math.sin(yaw)*r*Math.cos(a),r*Math.sin(a)+4*u*(1-u)*arc,Math.cos(yaw)*r*Math.cos(a))
+     align();return t<1
+   }
+   flight(start)
+ }
+ function north(){flight=undefined;velocity[2]=0;rotate(-yaw,0)}
  function mode(on:boolean){fly=on;stop()}
  const editing=()=>document.activeElement?.matches('input,textarea,select,[contenteditable]:not([contenteditable=false]),[role=textbox],[role=combobox]')
  window.addEventListener('keydown',e=>{
    if(!accepted.has(e.code)||editing()||e.altKey||e.ctrlKey||e.metaKey||e.isComposing)return
    if(!e.code.startsWith('Shift'))e.preventDefault()
    if(e.code==='KeyN'){north();return}
-   keys.add(e.code)
+   flight=undefined;keys.add(e.code)
  })
  window.addEventListener('keyup',e=>keys.delete(e.code))
  window.addEventListener('blur',stop)
@@ -114,7 +131,7 @@ export function cameraRig(canvas:HTMLCanvasElement,ground:(x:number,z:number)=>n
    cursorZoom(Math.exp(clamp(e.deltaY*(e.deltaMode===1?.04:e.deltaMode===2?.4:.0015),-.65,.65)),e.clientX,e.clientY)
  },{passive:false})
  canvas.addEventListener('pointerdown',e=>{
-   canvas.setPointerCapture(e.pointerId)
+   flight=undefined;canvas.setPointerCapture(e.pointerId)
    pointers.set(e.pointerId,new T.Vector2(e.clientX,e.clientY))
  })
  for(const event of ['pointerup','pointercancel','lostpointercapture'] as const)
@@ -134,6 +151,7 @@ export function cameraRig(canvas:HTMLCanvasElement,ground:(x:number,z:number)=>n
    prev.copy(curr)
  })
  function step(dt:number){
+   if(flight&&!flight(performance.now()))flight=undefined
    align()
    const pressed=(i:number)=>Number(keysFor[i].some(k=>keys.has(k)))
    const want=[pressed(3)-pressed(2),pressed(0)-pressed(1),pressed(4)-pressed(5),pressed(7)-pressed(6),pressed(9)-pressed(8)]
@@ -153,5 +171,5 @@ export function cameraRig(canvas:HTMLCanvasElement,ground:(x:number,z:number)=>n
      pan(right*travel,forward*travel)
    }
  }
- return {eye,align,jump,zoom,mode,step,north,focus:()=>target,bearing:()=>yaw}
+ return {eye,align,travel,jump,zoom,mode,step,north,focus:()=>target,bearing:()=>yaw}
 }

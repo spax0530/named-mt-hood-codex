@@ -59,6 +59,7 @@ export async function meadows(scene:T.Scene,ground:Ground,surface:Ground,cam:T.P
  function hide(){if(location.hash.startsWith('#lift-'))history.replaceState(null,'','#4');leave();card.hidden=true;pick.value='';selected=-1}
  function show(i:number,move=false){
    if(i<0)return hide()
+   window.dispatchEvent(new Event('liftselect'))
    leave();selected=i;pick.value=String(i);card.hidden=false
    const l=lines[i],extra=l.towers-l.path.length+2
    const [x,z]=l.path[0],[u,w]=l.path[1]
@@ -93,7 +94,7 @@ export async function meadows(scene:T.Scene,ground:Ground,surface:Ground,cam:T.P
    let root=hit.object
    while(root.parent&&root.parent!==scene)root=root.parent
    const i=fleet.findIndex(f=>f.group===root)
-   if(i>=0)show(i)
+   if(i>=0){e.preventDefault();show(i)}
  })
  function frame(now:number,revision:number,enabled:boolean,buildings:boolean){
    time+=Math.max(0,now-clock)*Number(rate.value)/1000;clock=now

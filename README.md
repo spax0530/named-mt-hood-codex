@@ -56,3 +56,13 @@ The ten lines in public/data/lifts.json have source keys, raw projected OSM node
 The time-based path in src/ropeway.ts is independent of frame rate. src/equipment.ts builds towers, stations and carrier geometries. src/lifts.ts instances the chairs, handles picking and manages the ride camera. src/meadows.ts constructs the site. src/composite.ts reuses scene color and depth during stationary viewing. A future physics implementation should pin surveyed tower coordinates, rope heights and cabin spacing before enabling player interaction.
 
 Run node tests/meadows.mjs to check loop closure, tower totals, motion rates and sampled clearance against the packaged height data. Visual checks do not establish engineering accuracy.
+
+## Meadows skier map · Phase 1
+
+Open [Meadows](https://spax0530.github.io/named-mt-hood-codex/#meadows) or [Shooting Star Ridge](https://spax0530.github.io/named-mt-hood-codex/#run-shooting-star-ridge). Select a label or a colored line, or use Explore Meadows. Stars and recent searches stay in this browser. The difficulty selector filters mapped trail segments. Select All to reset. Display settings switch units and layers. The ten chair rides are simulations.
+
+Run `python tools/runs.py` with NumPy from the project root, then `node tests/runs.mjs`, `node tests/camera.mjs`, `node tests/meadows.mjs` and `npm run build`. The catalog references existing OSM way IDs. Neither proximity to a lift nor a drawn trail establishes permitted access. Follow current signs and patrol instructions.
+
+### Phase 2 plan
+
+Add a public Methodology page alongside the terrain analysis tools. Include a diagram from source data to segments to estimates, an interactive slope and elevation chart, a sun and shadow timeline, a wind exposure diagram, limitations and validation results. Distinguish measurements from models and show gaps. No weather scores are published in Phase 1.

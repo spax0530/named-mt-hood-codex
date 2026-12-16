@@ -1,6 +1,6 @@
 <!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Mount Hood · Winter Atlas</title>  <script type="module" crossorigin src="./assets/index-DrDT_T6a.js"></script>
-  <link rel="stylesheet" crossorigin href="./assets/index-C5EbetSX.css">
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Mount Hood · Winter Atlas</title>  <script type="module" crossorigin src="./assets/index-TAZMfapT.js"></script>
+  <link rel="stylesheet" crossorigin href="./assets/index-BWKx1FAA.css">
 </head>
 <body>
 <img id="preview" src="./preview.jpg" fetchpriority="high" alt="" style="position:fixed;inset:0;width:100%;height:100%;object-fit:cover;z-index:1">
@@ -21,9 +21,15 @@ window.setTimeout(function(){
 <b>Camera</b><div><kbd>WASD / ↑←↓→</kbd> Pan</div><div><kbd>Shift</kbd> 3× speed</div><div><kbd>Z X / + −</kbd> Zoom</div><div><kbd>Q E</kbd> Orbit</div><div><kbd>R F</kbd> Tilt</div><div><kbd>N</kbd> North</div></aside>
 <aside id="guide" hidden><b>Explore the mountain</b><p>Drag to orbit. Right-drag to pan. Fly lets you pan with a single drag. Scroll or pinch to zoom toward the pointer.</p><p>Combine movement, orbit and tilt keys in either mode. Click ↺ to reset.</p><button id="showKeys">Show key guide</button><small>Elevation · Oregon DOGAMI<br>Imagery · USDA NAIP 2020<br>Map data © OpenStreetMap contributors<br>Winter appearance simulated</small></aside>
 <div id="summit">Mount Hood <em>3,427 m</em></div>
-<div id="legend" hidden><b>Downhill runs</b> <span style="color:#60edac">● Easy</span> <span style="color:#8cbfff">■ Intermediate</span> ◆ Advanced · ◆◆ Expert (dashed)<br>Red dashed boundary · Purple unrated · Map estimates only</div><nav><button id="north" title="Face north">N<svg viewBox="0 0 24 24"><path fill="#f4d17a" stroke="none" d="M12 1 5 21l7-5 7 5Z"/></svg></button><button id="plus" aria-label="Zoom in">+</button><button id="minus" aria-label="Zoom out">−</button><button id="reset" title="Reset view" aria-label="Reset view">↺</button></nav>
-<div id="liftMenu"><select id="chooseLift" aria-label="Explore Meadows chairlifts"><option value="">Meadows lifts</option></select></div>
+<div id="legend" hidden><b>Downhill runs</b> <span style="color:#60edac">● Easy</span> <span style="color:#8cbfff">■ Intermediate</span> ◆ Advanced · ◆◆ Expert (dashed)<br>Red dashed boundary · Orange park · Purple unrated · Map estimates only</div><nav><button id="north" title="Face north">N<svg viewBox="0 0 24 24"><path fill="#f4d17a" stroke="none" d="M12 1 5 21l7-5 7 5Z"/></svg></button><button id="plus" aria-label="Zoom in">+</button><button id="minus" aria-label="Zoom out">−</button><button id="reset" title="Reset view" aria-label="Reset view">↺</button></nav>
+<div id="liftMenu"><button id="explore" disabled><svg viewBox="0 0 24 24"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg> Explore Meadows</button><select id="chooseLift" aria-label="Explore Meadows chairlifts"><option value="">Meadows lifts</option></select></div>
 <aside id="liftInfo" hidden><button id="closeLift" aria-label="Close lift">×</button><small>MT. HOOD MEADOWS</small><h3 id="liftName"></h3><div id="make"></div><div id="stats"></div><a id="refPhoto" target="_blank" rel="noopener">Equipment photos ↗</a><div class="row"><button id="ride">Ride uphill</button><select id="rate" aria-label="Simulation speed"><option value="0">Pause</option><option value="1" selected>1×</option><option value="3">3×</option><option value="10">10×</option></select></div><small>Simulation · approximate equipment and spacing</small></aside>
+<aside id="finder" hidden><button id="closeFinder" aria-label="Close search">×</button><b>Explore Meadows</b>
+<input type="search" id="query" placeholder="Find a run, lift or place" aria-label="Find a run, lift or place">
+<div id="tabs"><button class="active" value="">All</button><button value="runs">Runs</button><button value="chairs">Lifts</button><button value="saved">Saved</button><button value="recent">Recent</button></div>
+<div class="scale"><select id="level" aria-label="Map difficulty filter"><option value="">All difficulties</option><option value="easy">● Easy</option><option value="intermediate">■ Intermediate</option><option value="advanced">◆ Advanced</option><option value="expert">◆◆ Expert</option><option value="park">▲ Park</option></select><small id="count"></small></div>
+<div id="matches"></div></aside>
+<aside id="runInfo" hidden><button id="closeRun" aria-label="Close run">×</button><div id="runBody"></div><button id="moreRuns">Search Meadows</button></aside>
 <footer><div class="stats"><small>CAMERA ELEVATION</small><strong id="alt"></strong><span id="agl"></span></div>
 <div class="modes"><button id="orbit" class="active">Orbit</button><button id="fly">Fly</button></div>
 <div class="coords"><b id="loc"></b><small>OREGON &nbsp; / &nbsp; 1:1 SCALE</small></div></footer><a id="osm" href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">© OpenStreetMap contributors</a></body></html>
