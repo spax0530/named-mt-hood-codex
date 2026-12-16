@@ -1,10 +1,8 @@
-import {detail} from './detail'
+import {detail,raster} from './detail'
 import * as T from 'three'
 export const extent=32768, half=extent/2
 export const file=(name:string)=>'./data/'+name
-async function heights(name:string,n:number){
- const response=await fetch(file(name+'.bin'))
- const values=new Uint16Array(await response.arrayBuffer())
+function sampler(values:Uint16Array,n:number){
  if(values.length!==n*n)throw Error('Elevation file missing or incomplete')
  return (u:number,v:number)=>{
    const x=T.MathUtils.clamp(u*n-.5,0,n-1.0001),y=T.MathUtils.clamp(v*n-.5,0,n-1.0001)
@@ -13,13 +11,23 @@ async function heights(name:string,n:number){
  }
 }
 export async function terrain(){
- const local=await detail()
- const loader=new T.TextureLoader()
- const [base,peak,range,ice]=await Promise.all([heights('range',2048),heights('peak',1024),...['winter','ice'].map(n=>loader.loadAsync(file(n+'.jpg')))] as const)
- for(const t of [range,ice]){t.flipY=false;t.colorSpace=T.SRGBColorSpace;t.anisotropy=4}
+ async function area(name:string,old:string,image:string,n:number){
+   try{
+     const r=await raster(file(name+'.dat'),2048)
+     return {get:sampler(r.height,2048),tex:r.texture,legacy:false}
+   }catch(error){
+     console.warn('Using backup terrain',error)
+     const [raw,tex]=await Promise.all([fetch(file(old+'.bin')).then(r=>r.arrayBuffer()),new T.TextureLoader().loadAsync(file(image+'.jpg'))])
+     tex.flipY=false;tex.colorSpace=T.SRGBColorSpace;tex.anisotropy=8
+     return {get:sampler(new Uint16Array(raw),n),tex,legacy:true}
+   }
+ }
+ const [local,{get:base,tex:range},{get:peak,tex:ice,legacy}]=await Promise.all([
+   detail(),area('valleys','range','winter',2048),area('summit24','peak','ice',1024)])
+ const center=legacy?4096:3584,width=legacy?2048:4096,edge=width/2
  function height(x:number,z:number){
-   const a=local.sample(x,z,base(.5+x/extent,.5+z/extent)),d=Math.max(Math.abs(x),Math.abs(z+4096))
-   return d>=1024?a:T.MathUtils.lerp(peak(.5+x/2048,.5+(z+4096)/2048),a,T.MathUtils.smoothstep(d,890,1024))
+   const a=local.sample(x,z,base(.5+x/extent,.5+z/extent)),d=Math.max(Math.abs(x),Math.abs(z+center))
+   return d>=edge?a:T.MathUtils.lerp(peak(.5+x/width,.5+(z+center)/width),a,T.MathUtils.smoothstep(d,edge*.88,edge))
  }
  const mat=new T.ShaderMaterial({uniforms:{...local.uniforms,land:{value:range},ice:{value:ice}},vertexShader:`
  varying vec3 point;
@@ -30,14 +38,14 @@ export async function terrain(){
  ${local.declarations}
  float hash(vec2 p){vec3 p3=fract(vec3(p.xyx)*.1031);p3+=dot(p3,p3.yzx+33.33);return fract((p3.x+p3.y)*p3.z);}
  void main(){
-  vec2 p=point.xz, q=p+vec2(0.,4096.);
+  vec2 p=point.xz, q=p+vec2(0.,${center}.);
   float dist=distance(point,cameraPosition);
   vec3 c=texture2D(land,.5+p/32768.).rgb;
   ${local.blend}
-  c=mix(texture2D(ice,.5+q/2048.).rgb,c,smoothstep(890.,1024.,max(abs(q.x),abs(q.y))));
+  c=mix(texture2D(ice,.5+q/${width}.).rgb,c,smoothstep(0.88*${edge}.,${edge}.,max(abs(q.x),abs(q.y))));
   float grain=hash(floor(p*3.))-.5;
   c*=1.+grain*.12*(1.-smoothstep(150.,1600.,dist));
-  float haze=1.-exp(-pow(dist/17700.,1.75)*clamp(2.1-point.y*.00048,.4,1.75));
+  float haze=1.-exp(-pow(dist/22600.,1.75)*clamp(2.1-point.y*.00048,.4,1.75));
   gl_FragColor=vec4(mix(c,vec3(.61,.77,.95),haze),1.);
   #include <colorspace_fragment>
  }`})
@@ -48,6 +56,25 @@ export async function terrain(){
    const mesh=new T.Mesh(new T.BufferGeometry(),mat)
    chunks.push({cx:i*2048+1024,cz:j*2048+1024,key:"",n:0,mesh});group.add(mesh)
  }
+ // Reuse index buffers and allocate just the changing position channel.
+ const layouts=new Map<number,T.BufferAttribute>()
+ function geometry(side:number){
+   let index=layouts.get(side)
+   if(!index){
+     const ids=side*side>65535?new Uint32Array((side-1)**2*6):new Uint16Array((side-1)**2*6)
+     let k=0
+     for(let j=0;j<side-1;j++)for(let i=0;i<side-1;i++){
+       const a=j*side+i,b=a+side
+       ids[k++]=a;ids[k++]=b;ids[k++]=a+1
+       ids[k++]=b;ids[k++]=b+1;ids[k++]=a+1
+     }
+     index=new T.BufferAttribute(ids,1);layouts.set(side,index)
+   }
+   const geo=new T.BufferGeometry()
+   geo.setIndex(index)
+   geo.setAttribute('position',new T.BufferAttribute(new Float32Array(side*side*3),3))
+   return geo
+ }
  function update(camera:T.Vector3,quality:number){
    for(const tile of chunks){
      const {cx,cz,mesh}=tile
@@ -57,12 +84,12 @@ export async function terrain(){
      const key=local.tileKey(cx,cz)
      if(tile.n===n&&tile.key===key)continue
      tile.key=key
-     const side=n+3,geo=new T.PlaneGeometry(1,1,side-1,side-1),pos=geo.attributes.position
+     const side=n+3,geo=geometry(side),pos=geo.attributes.position
      for(let j=0;j<side;j++)for(let i=0;i<side;i++){
        const x=cx-1024+2048*T.MathUtils.clamp((i-1)/n,0,1),z=cz-1024+2048*T.MathUtils.clamp((j-1)/n,0,1)
        pos.setXYZ(j*side+i,x,height(x,z)-(i*j===0||i===side-1||j===side-1?80:0),z)
      }
-     geo.deleteAttribute('normal');geo.deleteAttribute('uv')
+     mesh.geometry.setIndex(null)
      mesh.geometry.dispose();mesh.geometry=geo;tile.n=n
    }
  }

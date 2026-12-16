@@ -22,3 +22,6 @@ option,aside select{background:#102940}aside{right:3%;top:88px;padding:22px;widt
 #showKeys{width:auto;border-radius:8px;background:#f6d47f;color:#10263a;padding:6px 10px;font:600 13px system-ui;margin:8px 0 12px;height:auto}
 #guide{max-height:calc(100dvh - 115px);overflow:auto}
 @media(max-height:520px){#keys{top:65px;padding:8px 12px}#keys div{margin-top:0}}
+#retry:not([hidden]){display:block;pointer-events:auto;margin:15px auto;width:auto;background:#f4d17a;color:#12283a;padding:0 18px;font-size:14px}#retry[hidden]{display:none}
+#loading{width:fit-content;max-width:90vw;top:auto;left:50%;bottom:14%;transform:translateX(-50%);padding:12px 18px;border-radius:22px;background:#10263aec;z-index:8}
+body:has(#loading:not([hidden])) :is(nav,footer,header,aside,#summit,#detail){visibility:hidden}

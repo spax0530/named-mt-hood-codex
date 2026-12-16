@@ -1,15 +1,22 @@
 <!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Mount Hood · Winter Atlas</title>  <script type="module" crossorigin src="./assets/index-D4w07p7N.js"></script>
-  <link rel="stylesheet" crossorigin href="./assets/index-UtTNNXei.css">
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Mount Hood · Winter Atlas</title>  <script type="module" crossorigin src="./assets/index-CvvUXZOc.js"></script>
+  <link rel="stylesheet" crossorigin href="./assets/index-BOg2FdyI.css">
 </head>
 <body>
-<div id="loading">Loading Mount Hood…</div>
+<img id="preview" src="./preview.jpg" fetchpriority="high" alt="" style="position:fixed;inset:0;width:100%;height:100%;object-fit:cover;z-index:1">
+<script>
+window.setTimeout(function(){
+ const button=document.getElementById('retry')
+ if(button){button.hidden=false;button.onclick=()=>location.replace(location.pathname+'?refresh='+Date.now()+location.hash)}
+},15000)
+</script>
+<div id="loading"><b>Loading Mount Hood in 3D…</b><button id="retry" hidden>Reload</button></div>
 <div id="detail" hidden></div><header>
 <div class="brand"><svg width="46" height="33" viewBox="0 0 46 33" fill="none" stroke="#f4d17a" stroke-width="2.6" stroke-linejoin="round"><path d="M2 28 19 4l7 11 5-6 13 19H2Zm11 0 7-10 4 6 4-5 7 9"/></svg><div>Mount Hood<small>WINTER ATLAS</small></div></div>
 <label class="select"><svg viewBox="0 0 24 24"><path d="M19 10c0 5-7 11-7 11s-7-6-7-11a7 7 0 1 1 14 0Z"/><circle cx="12" cy="10" r="2.5"/></svg><select id="view" aria-label="Jump to resort or viewpoint"></select><span>⌄</span></label>
 <div class="actions"><button id="options" aria-label="Display settings" title="Display settings"><svg viewBox="0 0 24 24"><path d="M4 7h6m4 0h6M4 17h10m4 0h2"/><circle cx="12" cy="7" r="2"/><circle cx="16" cy="17" r="2"/></svg></button><button id="help" title="Controls" aria-label="Help">?</button></div>
 </header>
-<aside id="panel" hidden><b>Display</b><label>Terrain quality<select id="quality"><option>Low</option><option selected>Medium</option><option>High</option></select></label><label>Buildings<input type="checkbox" id="buildings" checked></label><label>Runs & boundaries<input type="checkbox" id="trails"></label><label>3D forest<input type="checkbox" id="forest" checked></label><label>Summit marker<input type="checkbox" id="pin" checked></label><label>Feet<input type="checkbox" id="feet"></label></aside>
+<aside id="panel" hidden><b>Display</b><label>Terrain quality<select id="quality"><option>Low</option><option>Medium</option><option selected>High</option></select></label><label>Buildings<input type="checkbox" id="buildings" checked></label><label>Runs & boundaries<input type="checkbox" id="trails"></label><label>3D forest<input type="checkbox" id="forest" checked></label><label>Summit marker<input type="checkbox" id="pin" checked></label><label>Feet<input type="checkbox" id="feet"></label></aside>
 <aside id="keys" hidden><button id="hideKeys" aria-label="Hide key guide">×</button>
 <b>Camera</b><div><kbd>WASD / ↑←↓→</kbd> Pan</div><div><kbd>Shift</kbd> 3× speed</div><div><kbd>Z X / + −</kbd> Zoom</div><div><kbd>Q E</kbd> Orbit</div><div><kbd>R F</kbd> Tilt</div><div><kbd>N</kbd> North</div></aside>
 <aside id="guide" hidden><b>Explore the mountain</b><p>Drag to orbit. Right-drag to pan. Fly lets you pan with a single drag. Scroll or pinch to zoom toward the pointer.</p><p>Combine movement, orbit and tilt keys in either mode. Click ↺ to reset.</p><button id="showKeys">Show key guide</button><small>Elevation · Oregon DOGAMI<br>Imagery · USDA NAIP 2020<br>Map data © OpenStreetMap contributors<br>Winter appearance simulated</small></aside>

@@ -10,7 +10,7 @@ export function sky(){
  float noise(vec2 p){vec2 f=fract(p),i=floor(p);f=f*f*(3.-2.*f);return mix(mix(rand(i),rand(i+vec2(1,0)),f.x),mix(rand(i+vec2(0,1)),rand(i+vec2(1)),f.x),f.y);}
  void main(){
  vec3 d=normalize(ray);float h=max(0.,d.y);
- vec3 c=mix(vec3(.76,.85,.96),vec3(.037,.19,.42),1.-exp(-h*5.6));
+ vec3 c=mix(vec3(.76,.85,.96),vec3(.022,.145,.33),1.-exp(-h*7.3));
  vec2 p=d.xz/max(.015,h)*vec2(.8,3.);
  float n=.55*noise(p)+.26*noise(2.4*p)+.13*noise(5.*p)+.06*noise(13.*p);
  c=mix(c,vec3(.96,.95,.96),smoothstep(.49,.87,n)*.53*smoothstep(.02,.2,h));

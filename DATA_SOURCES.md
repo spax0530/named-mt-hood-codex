@@ -57,3 +57,11 @@ npm run build
 ## Live review of b85fb0b
 
 Checked the south face, summit, Government Camp, town center, Timberline and Meadows in Chromium. Tested all three detail settings, flight, orbit, feet and trail display. The Magic Mile photo looks up from much lower than the overview. Snow and rock transitions still differ. The town roof silhouettes and repetitive windows need further work. The Meadows base has the parking area downhill from the lodges, but lift infrastructure is absent. The Timberline camera looked down too far to show the skyline. Follow-up changes lower the camera and add approximate dormers, chimney and glazing from the winter reference. Visual comparisons use different viewpoints and are not photogrammetric checks.
+
+## Summit and loading update · December 15, 2026
+
+[Oregon Statewide Imagery Program 2024](https://imagery.oregonexplorer.info/arcgis/rest/services/OSIP_2024/OSIP_2024_SL/ImageServer), Oregon Geospatial Enterprise Office and Surdex. Aerial photography collected June–August 2024, native one-foot orthoimagery. Oregon describes public domain releases in its [OSIP report](https://www.oregon.gov/eis/geo/Documents/eis-geo-osip-longtermfundingstrategy-report-20250630.pdf). The app uses derived textures, with no Google Earth imagery or paid services. The loading preview is a capture of this app.
+
+Run python tools/massif.py after the regional bake. It obtains four 2048 m square DOGAMI and OSIP RGB exports in UTM 10N covering E 600064–604160 and N 5022720–5026816 at 1 m spacing. Summit maximum 3427.037 m. The 4096² winter surface uses aerial color and local contrast, lidar slope, terrain curvature and directional shadows. Snow, ice and exposed rock are inferred. The summer capture cannot verify winter conditions. The older summit pair is used if the new package fails. The valley WebP re-encodes the regional winter image. Native geometry varies by distance and quality.
+
+Rendering reference only, [Cesium globe loading and level of detail](https://cesium.com/downloads/cesiumjs/releases/1.118/Build/Documentation/Globe.html). The implementation remains Three.js.

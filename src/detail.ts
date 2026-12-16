@@ -1,24 +1,28 @@
 import * as T from 'three'
 type Sector={name:string,x:number,z:number,trees:boolean}
-type Detail=Sector & {height:Int16Array,canopy:Uint8Array,texture:T.Texture}
-async function load(region:Sector):Promise<Detail>{
- const url='./data/detail/'+region.name+'.dat'
- const response=await fetch(url)
+type Detail=Sector & {height:Uint16Array,canopy:Uint8Array,texture:T.Texture}
+export async function raster(url:string,n:number,extra=0){
+ const response=await fetch(url,{signal:AbortSignal.timeout(45000)})
  if(!response.ok)throw Error(url)
  const data=await response.arrayBuffer()
  const end=new DataView(data).getUint32(0,true)+4
  const stream=new Blob([data.slice(4,end)]).stream().pipeThrough(new DecompressionStream('gzip'))
  const [decoded,image]=await Promise.all([new Response(stream).arrayBuffer(),createImageBitmap(new Blob([data.slice(end)],{type:'image/webp'}))])
- if(decoded.byteLength!==1536*1536*2+768*768)throw Error('Unexpected elevation grid')
- const height=new Int16Array(decoded,0,1536*1536)
- for(let j=0;j<height.length;j+=1536)for(let i=j+1;i<j+1536;i++)height[i]+=height[i-1]
+ if(decoded.byteLength!==n*n*2+extra)throw Error('Unexpected elevation grid')
+ const height=new Uint16Array(decoded,0,n*n)
+ for(let j=0;j<height.length;j+=n)for(let i=j+1;i<j+n;i++)height[i]+=height[i-1]
  const texture=new T.Texture(image)
  texture.flipY=false;texture.colorSpace=T.SRGBColorSpace;texture.anisotropy=8;texture.needsUpdate=true
  texture.addEventListener('dispose',()=>image.close())
- return {...region,height,canopy:new Uint8Array(decoded,height.byteLength),texture}
+ return {height,canopy:new Uint8Array(decoded,height.byteLength),texture}
+}
+async function load(region:Sector):Promise<Detail>{
+ const url='./data/detail/'+region.name+'.dat'
+ const tile=await raster(url,1536,768*768).catch(()=>raster(url+'?retry',1536,768*768))
+ return {...region,...tile}
 }
 export async function detail(){
- const sectors:Sector[]=await (await fetch('./data/zones.json')).json()
+ const sectors:Sector[]=await fetch('./data/zones.json').then(r=>r.json()).catch(()=>[])
  const cache=new Map<string,Detail>(),pending=new Set<string>(),failed=new Set<string>()
  const slots=4
  let active:Detail[]=[],desired:Sector[]=[],revision=0,last=''
@@ -52,7 +56,13 @@ export async function detail(){
    const key=[camera.x,camera.z,target.x,target.z].map(x=>Math.round(x/300)).join()+':'+level
    if(key===last)return
    last=key
-   const score=(s:Sector)=>Math.min(Math.hypot(camera.x-s.x,camera.z-s.z),Math.hypot(target.x-s.x,target.z-s.z))
+   // Include slopes between the eye and the target.
+   const dx=target.x-camera.x,dz=target.z-camera.z
+   const score=(s:Sector)=>{
+     const t=T.MathUtils.clamp(((s.x-camera.x)*dx+(s.z-camera.z)*dz)/Math.max(1,dx*dx+dz*dz),0,1)
+     const d=Math.hypot(camera.x+dx*t-s.x,camera.z+dz*t-s.z)
+     return d+(1-t)*Math.min(700,Math.hypot(dx,dz)*.22)
+   }
    desired=sectors.filter(s=>score(s)<3900).sort((a,b)=>score(a)-score(b)).slice(0,[1,3,4][level])
    for(const s of desired)if(!cache.has(s.name)&&!pending.has(s.name)&&!failed.has(s.name)){
      pending.add(s.name)

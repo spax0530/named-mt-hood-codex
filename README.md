@@ -2,7 +2,7 @@
 
 [Open the atlas](https://spax0530.github.io/named-mt-hood-codex/) · [Summit](https://spax0530.github.io/named-mt-hood-codex/#1) · [Timberline](https://spax0530.github.io/named-mt-hood-codex/#3)
 
-Independent implementation with Three.js, TypeScript and Vite. The 32.768 km square includes the volcano and surrounding valleys. No remote raster requests or API key. About 25 MB for the base plus 3–6 MB per streamed area. WebGL 2 required.
+Independent implementation with Three.js, TypeScript and Vite. The 32.768 km square includes the volcano and surrounding valleys. No remote raster requests or API key. About 15 MiB for the base plus 3–6 MiB per streamed area. High is the default. WebGL 2 required.
 
 ## Camera
 
@@ -33,8 +33,14 @@ WGS 84 / UTM zone 10N (EPSG 32610), origin E 602112 N 5021184. Positive X east, 
 
 [Government Camp](https://spax0530.github.io/named-mt-hood-codex/#8) · [Timberline Lodge](https://spax0530.github.io/named-mt-hood-codex/#9) · [Meadows](https://spax0530.github.io/named-mt-hood-codex/#4)
 
-Select High in display settings and wait for the lidar loading notice to disappear. Low, Medium and High retain up to 1, 3 and 4 nearby patches with near mesh spacing of 16, 8 and 4 meters. Each detail file holds a 4-byte little-endian compressed length, then gzip data (1536² signed 16-bit row differences in decimeters and 768² unsigned canopy heights in thirds of a meter), followed by a 3072² WebP winter surface. The source grid is finer than the rendered mesh. Detail patches blend over 192 m. Only affected mesh tiles rebuild on streaming changes.
+The opening view includes the high resolution summit without zooming. Lower quality in display settings to reduce GPU load. Low, Medium and High retain up to 1, 3 and 4 nearby patches with near mesh spacing of 16, 8 and 4 meters. Each detail file holds a 4-byte little-endian compressed length, then gzip data (1536² signed 16-bit row differences in decimeters and 768² unsigned canopy heights in thirds of a meter), followed by a 3072² WebP winter surface. The source grid is finer than the rendered mesh. Detail patches blend over 192 m. Only affected mesh tiles rebuild on streaming changes.
 
 Use Buildings and Runs & boundaries to inspect the preliminary resort layers. The 401 buildings have mapped footprints and a mix of measured and inferred shapes. Mapped roads and parking appear in the snow surface. The 305 downhill segments include multiple parts of individual runs. Run labels are culled for visibility. Separate outlines are available for Skibowl, Meadows and Timberline. Coverage, difficulty ratings and individual building models still need verification. Snow and vegetation are estimates. Moving lifts and chair rides remain pending. No current operating status implied. Do not use for navigation.
 
 See [DATA_SOURCES.md](DATA_SOURCES.md) for attribution, reproducibility and accuracy.
+
+## Opening scene
+
+The default camera looks northwest across the south face. A small screenshot from the same 3D scene covers the loading period. When WebGL renders, the screenshot is removed. The base scene loads valleys.dat and summit24.dat concurrently. The .bin and .jpg pairs remain as fallbacks. Both new files use the detail encoding with a 2048² unsigned height grid reconstructed by cumulative row addition modulo 65536, no canopy bytes, then WebP. The main summit tile spans 4096 m centered at local (0, −3584), with a 2 m elevation grid and a 1 m winter surface. Detail selection measures distance to the line from the eye to the target, including the intervening slopes. Tree, building and run downloads can fail independently.
+
+To check startup without touching the camera, run python tools/review.py http://localhost:5173/ against the dev server. Install Python Playwright and Chromium first. Use --failure to simulate missing assets or --preview to refresh public/preview.jpg before the final build.

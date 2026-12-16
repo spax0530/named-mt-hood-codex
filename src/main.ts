@@ -11,14 +11,16 @@ const choice=(id:string)=>$(id) as HTMLSelectElement
 async function init(){
  const renderer=new T.WebGLRenderer({antialias:true,powerPreference:'high-performance'})
  document.body.append(renderer.domElement)
+ renderer.domElement.addEventListener('webglcontextrestored',()=>location.reload())
  const scene=new T.Scene()
  const [map,views]=await Promise.all([terrain(),fetch(file('views.json')).then(r=>r.json() as Promise<View[]>)])
  const rig=cameraRig(renderer.domElement,map.surface),cam=rig.eye
  scene.add(sky(),map.group)
  const hints=$('keys')
- hints.hidden=localStorage.getItem('hide-keys')==='yes'||innerWidth<760
- $('hideKeys').onclick=()=>{hints.hidden=true;localStorage.setItem('hide-keys','yes')}
- $('showKeys').onclick=()=>{hints.hidden=false;localStorage.removeItem('hide-keys');close()}
+ hints.hidden=innerWidth<760
+ try{hints.hidden||=localStorage.getItem('hide-keys')==='yes'}catch{}
+ $('hideKeys').onclick=()=>{hints.hidden=true;try{localStorage.setItem('hide-keys','yes')}catch{}}
+ $('showKeys').onclick=()=>{hints.hidden=false;try{localStorage.removeItem('hide-keys')}catch{}close()}
  const view=choice('view'),quality=choice('quality')
  views.forEach(([name],i)=>view.add(new Option(name,String(i))))
  const index=Number(location.hash.slice(1))
@@ -43,8 +45,20 @@ async function init(){
    cam.aspect=innerWidth/innerHeight;cam.updateProjectionMatrix()
  }
  quality.onchange=resize;addEventListener('resize',resize);resize()
- const [woods,town,ski]=await Promise.all([woodland(map.height,map.local.crown),buildings(),resorts(map.height)])
- scene.add(woods.trees,town,ski.overlay)
+ let woods:Awaited<ReturnType<typeof woodland>>|undefined
+ let town:T.Group|undefined,ski:Awaited<ReturnType<typeof resorts>>|undefined
+ let layers=0
+ function unavailable(id:string,error:unknown){
+   console.warn(id,error)
+   const input=$(id) as HTMLInputElement
+   input.disabled=true;input.checked=false
+   input.parentElement?.append(' unavailable')
+ }
+ function extras(){
+   woodland(map.height,map.local.crown).then(w=>{woods=w;scene.add(w.trees);layers++}).catch(e=>unavailable('forest',e))
+   buildings().then(b=>{town=b;scene.add(b);layers++}).catch(e=>unavailable('buildings',e))
+   resorts(map.height).then(r=>{ski=r;scene.add(r.overlay);layers++}).catch(e=>unavailable('trails',e))
+ }
  const peak=new T.Vector3(1,map.height(1,-4089),-4089)
  let t=performance.now(),prev='',grid=''
  const fmt=(h:number)=>Math.round(h*(checked('feet')?3.28084:1)).toLocaleString('en-US')+(checked('feet')?' ft':' m')
@@ -53,15 +67,15 @@ async function init(){
    rig.step(Math.min(.1,(now-t)/1000));t=now
    const p=cam.position,q=quality.selectedIndex
    map.local.select(p,rig.focus(),q)
-   const key=[checked('buildings'),checked('trails'),map.local.revision,...p.toArray().map(n=>n.toFixed(3)),...cam.quaternion.toArray().map(n=>n.toFixed(6)),q,innerWidth,innerHeight,checked('pin'),checked('forest'),checked('feet')].join()
+   const key=[layers,checked('buildings'),checked('trails'),map.local.revision,...p.toArray().map(n=>n.toFixed(3)),...cam.quaternion.toArray().map(n=>n.toFixed(6)),q,innerWidth,innerHeight,checked('pin'),checked('forest'),checked('feet')].join()
    if(key===prev)return
    prev=key
    const cell=[Math.round(p.x/300),Math.round(p.z/300),q,map.local.revision].join()
    if(grid!==cell){map.update(p,q);rig.align();grid=cell}
-   woods.trees.visible=checked('forest')&&p.y-map.surface(p.x,p.z)<1800
-   if(woods.trees.visible)woods.update(p,q,map.local.revision)
-   town.visible=checked('buildings')
-   ski.show(checked('trails'),cam,map.local.revision)
+   if(woods)woods.trees.visible=checked('forest')&&p.y-map.surface(p.x,p.z)<1350
+   if(woods?.trees.visible)woods.update(p,q,map.local.revision)
+   if(town)town.visible=checked('buildings')
+   ski?.show(checked('trails'),cam,map.local.revision)
    $('legend').hidden=!checked('trails')
    renderer.render(scene,cam)
    $('alt').textContent=fmt(p.y);$('agl').textContent=fmt(p.y-map.surface(p.x,p.z))+' above ground'
@@ -72,8 +86,9 @@ async function init(){
    $('summit').querySelector('em')!.textContent=fmt(3427.037)
 
    $('north').querySelector('svg')!.style.transform='rotate('+rig.bearing()+'rad)'
-   $('loading').hidden=true
+   if(!$('loading').hidden){$('loading').hidden=true;document.getElementById('preview')?.remove()}
  }
  frame(t)
+ requestAnimationFrame(extras)
 }
-init().catch(e=>{$('loading').textContent='Unable to load the terrain. Check WebGL 2 and reload. '+e.message;console.error(e)})
+init().catch(e=>{$('loading').firstElementChild!.textContent='Terrain unavailable. Check WebGL 2 and reload. '+e.message;console.error(e)})
