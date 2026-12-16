@@ -25,7 +25,7 @@ export function campus(data:District,ground:Ground){
    m.place()
    footprint(m,p,height,snow)
    const eave=id===sahale?2.45:main?.76:.32
-   let longest=0
+
    for(let i=0;i<p.length;i++){
      const [u,w]=p[i],[a,b]=p[(i+1)%p.length],h=height(u,w),k=height(a,b),len=Math.hypot(u-a,w-b)
      const angle=Math.atan2(w-b,a-u)
@@ -43,6 +43,33 @@ export function campus(data:District,ground:Ground){
      const bay=id===sahale?2.2:main?3.5:4.1,count=Math.max(1,Math.floor(len/bay))
      for(let j=0;j<count;j++){
        const width=len/count,dx=(j+.5)*width-len/2,dy=dx*Math.tan(tilt)
+       if(id===sahale&&(i===0||i===1)){
+         // The parking facade has solid lower bays, a projecting entrance and a clock.
+         const opaque=i===1||dx>6||dx< -20
+         const panel=opaque?0xbab6aa:0xb0a899
+         m.box(panel,dx,dy-8.8,0,width-.03,opaque?11.5:10,.35)
+         if(opaque||dx< -5){
+           m.box(0x546576,dx,dy-2.25,-.21,width-.1,2.85,.1)
+           for(const y of [-1.27,-2.35,-3.5])m.box(steel,dx,dy+y,-.31,width,.065,.09)
+           m.box(charcoal,dx-width*.5,dy-2.23,-.23,.095,3.12,.14)
+         }
+         if(i===0&&dx< -4&&dx> -20){
+           m.box(0x526879,dx,dy-6.2,-.41,width-.05,11.35,.16)
+           m.box(0x463b36,dx-width*.5,dy-6.2,-.58,.15,11.4,.18)
+           for(let level=0;level<9;level++)m.box(0xc5c4b7,dx,dy-1.3-level*1.26,-.6,width,.069,.08)
+           if(dx< -10){
+             m.box(cedar,dx,-9.6,-.7,width,3.6,.25)
+             m.box(glass,dx,-9.7,-.86,width-.24,3.1,.13)
+             m.box(steel,dx,-9.7,-.96,.075,3.2,.08)
+           }
+           continue
+         }
+         if(opaque||dx> -6){
+           m.box(0x8f887d,dx-width*.5,dy-8.4,-.21,.05,9.5,.068)
+           if(dx>12&&dx<17)for(let row=0;row<13;row++)m.box(roof,dx,dy-5-row*.19,-.21,width,.12,.15)
+           continue
+         }
+       }
        if(main){
          m.box(0x494943,dx,-10.92,0,width*.9,3.5,.55)
          m.box(glass,dx,-10.85,0,width*.8,3.13,.6)
@@ -62,7 +89,19 @@ export function campus(data:District,ground:Ground){
          if(full)m.box(0xd0a76f,dx,cy+1.6,0,ww,.1,.225)
        }
      }
-     if(main&&len>12){
+     if(id===sahale&&i===0){
+       m.rod(charcoal,[1,-5,-.25],[1,-5,-.58],1.15)
+       m.rod(snow,[1,-5,-.59],[1,-5,-.63],.96)
+       m.rod(charcoal,[1,-5,-.7],[.57,-4.32,-.7],.06)
+       m.rod(charcoal,[1,-5,-.7],[1.46,-4.82,-.7],.065)
+       sign(group,'SAHALE',v(1,-7,-.37).applyMatrix4(m.anchor),angle+Math.PI,6,.92)
+       m.box(cedar,-14,-7.46,-1.88,9,.36,4.3)
+       m.box(snow,-14,-7.16,-1.88,9.17,.3,4.46)
+       for(const dx of [-18,-10])m.box(charcoal,dx,-10.7,-3.73,.18,6.6,.18)
+       sign(group,'RENTALS',v(-14,-7.42,-4.2).applyMatrix4(m.anchor),angle+Math.PI,5,.72)
+       for(let k=0;k<7;k++)m.box(0xaca79f,-14,-11.32-k*.14,-1.25-k*.68,8.4,.62,1.5)
+     }
+     if(main&&len>12&&id!==sahale){
        m.box(stone,0,-11,0,len,4.3,.4)
        m.box(charcoal,0,-5.05,0,len,.2,.4)
      }
@@ -80,21 +119,13 @@ export function campus(data:District,ground:Ground){
    if(id===sahale){
      m.place(2474,1637.6,570,.48)
      // Projecting timber canopy, glazed entrance and covered bridge to South Lodge.
-     m.box(cedar,11,3.12,6,11,.48,12)
-     m.box(snow,11,3.5,6,11.2,.32,12.2)
-     for(const z of [1,11])m.box(charcoal,15,-1,z,.32,8.25,.32)
-     m.box(glass,0,6.4,-29,4,3.7,19)
-     for(let j=-36;j<=-20;j+=2)m.box(steel,0,6.4,j,4.1,3.7,.09)
-     m.box(cedar,0,4.54,-29,4.4,.41,19)
-     for(let i=0;i<9;i++)m.box(0x999c9c,12+i*.57,-1.19-i*.16,6,1,.28,10)
-     m.box(charcoal,11,.7,6,1.05,4.39,10)
-     for(let i=0;i<4;i++){
-       m.box(glass,11.57,.57,2.2+2.5*i,.23,3.6,2.32)
-       m.box(steel,11.71,.57,2.2+2.5*i,.07,3.6,.08)
-     }
+
+     m.box(glass,6,5.46,-29,5.6,3.5,19)
+     for(let j=-36;j<=-20;j+=2)m.box(steel,6,5.46,j,5.76,3.5,.09)
+     m.box(cedar,6,3.72,-29,5.86,.41,19)
      for(let j=-22;j<=18;j+=5)m.box(0x734c31,-12,5,j,.36,11,.4)
-     m.box(snow,0,8.42,-29,4.6,.5,19)
-     sign(group,'SAHALE',v(16.62,3.11,6).applyMatrix4(m.anchor),.48+Math.PI/2,6.3,.97)
+     m.box(snow,6,7.44,-29,6,.5,19)
+
    }
    if(id===north){
      m.place(2525,1637,497,.49)

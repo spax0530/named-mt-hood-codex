@@ -91,3 +91,7 @@ Each row links to the individual LiftBlog gallery used for that installation. Al
 | [Vista Express](https://liftblog.com/vista-express-mt-hood-meadows-or/) | 18 | 1 | 19 | 113 |
 
 134 mapped intermediate nodes were tagged as pylons. The renderer splits the longest remaining spans to reach the published total of 155. These 21 additions are excluded from raw path arrays. Some tagged points may predate rebuilds, particularly Mt. Hood Express. The lower and upper Cascade enclosures, Easy Rider A-frame, Buttercup loading belt and the six-pack's storage rail reflect gallery observations. Positions and equipment are unsuitable for navigation or technical use.
+
+### Visual review
+
+Compared the live six-pack with the lower station and storage-rail photographs and the lodge view with Bremik's entrance photographs. The arch and carrier layout are visible, while the railing complexity, terminal supports, wind screens and loading pad still differ. Adjusted the solid lower parking facade, clock, full-height entrance glass and elevated bridge at Sahale. The clock position, signage and bay spacing are visual estimates. Parking is shown clear of vehicles. Use the Equipment photos link on each card for comparison.
