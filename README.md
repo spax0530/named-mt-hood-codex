@@ -35,7 +35,7 @@ WGS 84 / UTM zone 10N (EPSG 32610), origin E 602112 N 5021184. Positive X east, 
 
 The opening view includes the high resolution summit without zooming. Lower quality in display settings to reduce GPU load. Low, Medium and High retain up to 1, 3 and 4 nearby patches with near mesh spacing of 16, 8 and 4 meters. Each detail file holds a 4-byte little-endian compressed length, then gzip data (1536² signed 16-bit row differences in decimeters and 768² unsigned canopy heights in thirds of a meter), followed by a 3072² WebP winter surface. The source grid is finer than the rendered mesh. Detail patches blend over 192 m. Only affected mesh tiles rebuild on streaming changes.
 
-Use Buildings and Runs & boundaries to inspect the preliminary resort layers. The 401 buildings have mapped footprints and a mix of measured and inferred shapes. Mapped roads and parking appear in the snow surface. The 305 downhill segments include multiple parts of individual runs. Run labels are culled for visibility. Separate outlines are available for Skibowl, Meadows and Timberline. Coverage, difficulty ratings and individual building models still need verification. Snow and vegetation are estimates. Moving lifts and chair rides remain pending. No current operating status implied. Do not use for navigation.
+Use Buildings and Runs & boundaries to inspect the preliminary resort layers. The regional building layer combines measured and inferred shapes. Meadows uses its own footprint layer. Mapped roads and parking appear in the snow surface. The 305 downhill segments include multiple parts of individual runs. Run labels are culled for visibility. Separate outlines are available for Skibowl, Meadows and Timberline. Coverage, difficulty ratings and individual building models still need verification. Snow and vegetation are estimates. Moving chairlifts and rides are available at Meadows only. No current operating status implied. Do not use for navigation.
 
 See [DATA_SOURCES.md](DATA_SOURCES.md) for attribution, reproducibility and accuracy.
 
@@ -44,3 +44,15 @@ See [DATA_SOURCES.md](DATA_SOURCES.md) for attribution, reproducibility and accu
 The default camera looks northwest across the south face. A small screenshot from the same 3D scene covers the loading period. When WebGL renders, the screenshot is removed. The base scene loads valleys.dat and summit24.dat concurrently. The .bin and .jpg pairs remain as fallbacks. Both new files use the detail encoding with a 2048² unsigned height grid reconstructed by cumulative row addition modulo 65536, no canopy bytes, then WebP. The main summit tile spans 4096 m centered at local (0, −3584), with a 2 m elevation grid and a 1 m winter surface. Detail selection measures distance to the line from the eye to the target, including the intervening slopes. Tree, building and run downloads can fail independently.
 
 To check startup without touching the camera, run python tools/review.py http://localhost:5173/ against the dev server. Install Python Playwright and Chromium first. Use --failure to simulate missing assets or --preview to refresh public/preview.jpg before the final build.
+
+## Mt. Hood Meadows
+
+[Mt. Hood Express](https://spax0530.github.io/named-mt-hood-codex/#lift-6) · [Sahale](https://spax0530.github.io/named-mt-hood-codex/#13) · [Main plaza](https://spax0530.github.io/named-mt-hood-codex/#14) · [Hood River base](https://spax0530.github.io/named-mt-hood-codex/#12)
+
+Select Meadows lifts or click a chair, cable, station or tower. Choose Ride uphill to follow a chair, then Leave chair or Escape to return. The speed menu changes all ten chairlifts together. They run as a simulation regardless of weather or actual operating schedule. The beginner conveyor is outside this chairlift pass.
+
+The ten lines in public/data/lifts.json have source keys, raw projected OSM nodes and LiftBlog specifications. Unknowns are null. The 23 site outlines, four parking polygons and 49 access road segments in public/data/meadows.json are a selected map extract. Ski patrol, the clinic, Mazot, Nordic Center, Hood River Meadows, Sahale, South Lodge and North Lodge have mapped footprints. Some smaller structures have no confirmed use. Individual dimensions, finishes, window patterns, chair frames and terminal mechanics remain visual approximations.
+
+The time-based path in src/ropeway.ts is independent of frame rate. src/equipment.ts builds towers, stations and carrier geometries. src/lifts.ts instances the chairs, handles picking and manages the ride camera. src/meadows.ts constructs the site. src/composite.ts reuses scene color and depth during stationary viewing. A future physics implementation should pin surveyed tower coordinates, rope heights and cabin spacing before enabling player interaction.
+
+Run node tests/meadows.mjs to check loop closure, tower totals, motion rates and sampled clearance against the packaged height data. Visual checks do not establish engineering accuracy.

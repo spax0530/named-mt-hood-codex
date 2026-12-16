@@ -29,12 +29,15 @@ export async function terrain(){
    const a=local.sample(x,z,base(.5+x/extent,.5+z/extent)),d=Math.max(Math.abs(x),Math.abs(z+center))
    return d>=edge?a:T.MathUtils.lerp(peak(.5+x/width,.5+(z+center)/width),a,T.MathUtils.smoothstep(d,edge*.88,edge))
  }
- const mat=new T.ShaderMaterial({uniforms:{...local.uniforms,land:{value:range},ice:{value:ice}},vertexShader:`
+ const shadeMap={value:null as T.Texture|null},lightMatrix={value:new T.Matrix4()},hasShade={value:false}
+ const mat=new T.ShaderMaterial({uniforms:{shadeMap,lightMatrix,hasShade,...local.uniforms,land:{value:range},ice:{value:ice}},vertexShader:`
  varying vec3 point;
  void main(){point=position;gl_Position=projectionMatrix*viewMatrix*vec4(position,1.);}
  `,fragmentShader:`
  varying vec3 point;
- uniform sampler2D land,ice;
+ uniform sampler2D land,ice,shadeMap;
+ uniform bool hasShade;
+ uniform mat4 lightMatrix;
  ${local.declarations}
  float hash(vec2 p){vec3 p3=fract(vec3(p.xyx)*.1031);p3+=dot(p3,p3.yzx+33.33);return fract((p3.x+p3.y)*p3.z);}
  void main(){
@@ -43,6 +46,18 @@ export async function terrain(){
   vec3 c=texture2D(land,.5+p/32768.).rgb;
   ${local.blend}
   c=mix(texture2D(ice,.5+q/${width}.).rgb,c,smoothstep(0.88*${edge}.,${edge}.,max(abs(q.x),abs(q.y))));
+  if(hasShade){
+    vec3 uv=(lightMatrix*vec4(point,1.)).xyz*.5+.5;
+    float fade=1.-smoothstep(.41,.5,max(abs(uv.x-.5),abs(uv.y-.5)));
+    if(fade>0.&&uv.z>0.&&uv.z<1.){
+      float shadow=0.;
+      for(int i=-1;i<=1;i++)for(int j=-1;j<=1;j++){
+        float d=texture2D(shadeMap,uv.xy+vec2(float(i),float(j))/2048.).r;
+        shadow+=step(d+.00015,uv.z);
+      }
+      c*=mix(vec3(1.),vec3(.34,.48,.65),fade*shadow/9.);
+    }
+  }
   float grain=hash(floor(p*3.))-.5;
   c*=1.+grain*.12*(1.-smoothstep(150.,1600.,dist));
   float haze=1.-exp(-pow(dist/22600.,1.75)*clamp(2.1-point.y*.00048,.4,1.75));
@@ -106,5 +121,24 @@ export async function terrain(){
    return a+b<=1?pos.getY(k)*(1-a-b)+right*a+down*b:
       pos.getY(k+row+1)*(a+b-1)+right*(1-b)+down*(1-a)
  }
- return {group,height,surface,update,local}
+ // Only project built structures onto the prelit snow.
+ const light=new T.OrthographicCamera(-295,295,295,-295,.5,1800)
+ light.layers.set(2)
+ const depth=new T.MeshDepthMaterial({side:T.DoubleSide})
+ const atlas=new T.WebGLRenderTarget(2048,2048,{depthTexture:new T.DepthTexture(2048,2048)})
+ let shadowKey=''
+ function shadows(renderer:T.WebGLRenderer,scene:T.Scene,focus:T.Vector3,key:string){
+   if(!key){hasShade.value=false;shadowKey='';return}
+   const x=Math.round(focus.x/140)*140,z=Math.round(focus.z/140)*140
+   const k=[key,x,z,local.revision].join()
+   if(k===shadowKey)return
+   shadowKey=k
+   const y=height(x,z)
+   light.position.set(x-700,y+308,z+350);light.lookAt(x,y,z)
+   scene.overrideMaterial=depth;renderer.setRenderTarget(atlas);renderer.render(scene,light)
+   renderer.setRenderTarget(null);scene.overrideMaterial=null
+   lightMatrix.value.multiplyMatrices(light.projectionMatrix,light.matrixWorldInverse)
+   shadeMap.value=atlas.depthTexture;hasShade.value=true
+ }
+ return {group,height,surface,update,local,shadows}
 }

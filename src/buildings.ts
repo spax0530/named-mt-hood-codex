@@ -10,6 +10,7 @@ export async function buildings(){
  const points:number[]=[],colors:number[]=[],coords:number[]=[]
  const palette=[0x805d45,0x665344,0x805549,0x524d46,0x846f59,0x514840]
  for(const [id,,,base,count,xyz,indices] of items){
+   if(xyz[0]>1250&&xyz[0]<5100&&xyz[2]>-2000&&xyz[2]<2400)continue
    const color=new T.Color(id===149173768?0x736657:id===368567702?0xc19767:id===368567705?0x765541:palette[id%6])
    const vertex=(i:number,y:number,u:number,v:number,roof=false)=>{
      points.push(xyz[i*3],y,xyz[i*3+2])

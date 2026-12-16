@@ -1,0 +1,1186 @@
+{
+ "inventory": "https://docs.google.com/spreadsheets/d/16OLQW9gJf2r0FmzK2lnm07HEPzgfh83KJCA3FlhQbtw/pub?gid=1721907776&single=true&output=csv",
+ "operatingList": "https://cloudserv.skihood.com/",
+ "lines": [
+  {
+   "name": "Buttercup",
+   "manufacturer": "Skytrac",
+   "model": "Monarch",
+   "year": 2017,
+   "capacity": 4,
+   "type": "fixed",
+   "lengthFt": 982,
+   "riseFt": 153,
+   "towers": 5,
+   "lineSpeedMps": 2.032,
+   "ridersPerHour": 2067,
+   "chairCount": null,
+   "drive": "Top",
+   "rideMinutes": 2.5,
+   "way": 45230041,
+   "path": [
+    [
+     2523.22,
+     674.71
+    ],
+    [
+     2483.14,
+     659.48
+    ],
+    [
+     2414.74,
+     633.39
+    ],
+    [
+     2331.52,
+     600.24
+    ],
+    [
+     2288.67,
+     584.03
+    ],
+    [
+     2252.42,
+     570.75
+    ]
+   ],
+   "nodeIds": [
+    574184531,
+    8822568781,
+    8822568780,
+    8822568779,
+    8822568778,
+    574184532
+   ],
+   "photo": "https://liftblog.com/buttercup-mt-hood-meadows-or-2/",
+   "sources": {
+    "name": "LiftBlog inventory",
+    "manufacturer": "LiftBlog inventory",
+    "model": "https://liftblog.com/buttercup-mt-hood-meadows-or-2/",
+    "year": "LiftBlog inventory",
+    "capacity": "LiftBlog inventory",
+    "type": "LiftBlog inventory",
+    "lengthFt": "LiftBlog inventory",
+    "riseFt": "LiftBlog inventory",
+    "towers": "LiftBlog inventory",
+    "lineSpeedMps": "LiftBlog inventory",
+    "ridersPerHour": "LiftBlog inventory",
+    "chairCount": "unverified",
+    "drive": "LiftBlog inventory",
+    "rideMinutes": "LiftBlog inventory",
+    "way": "https://www.openstreetmap.org/way/45230041",
+    "path": "https://www.openstreetmap.org/way/45230041",
+    "nodeIds": "https://www.openstreetmap.org/way/45230041"
+   }
+  },
+  {
+   "name": "Cascade Express",
+   "manufacturer": "Poma",
+   "model": null,
+   "year": 1993,
+   "capacity": 4,
+   "type": "detachable",
+   "lengthFt": 5561,
+   "riseFt": 1391,
+   "towers": 21,
+   "lineSpeedMps": 5.08,
+   "ridersPerHour": 2800,
+   "chairCount": null,
+   "drive": null,
+   "rideMinutes": 5.6,
+   "way": 5039502,
+   "path": [
+    [
+     1759.65,
+     85.82
+    ],
+    [
+     1747.02,
+     54.7
+    ],
+    [
+     1730.77,
+     14.74
+    ],
+    [
+     1714.52,
+     -25.17
+    ],
+    [
+     1682.46,
+     -103.94
+    ],
+    [
+     1661.39,
+     -155.71
+    ],
+    [
+     1634.35,
+     -222.18
+    ],
+    [
+     1594.1,
+     -321.08
+    ],
+    [
+     1575.44,
+     -366.93
+    ],
+    [
+     1533.58,
+     -469.79
+    ],
+    [
+     1508.38,
+     -531.73
+    ],
+    [
+     1478.23,
+     -605.82
+    ],
+    [
+     1432.24,
+     -718.84
+    ],
+    [
+     1401.28,
+     -794.95
+    ],
+    [
+     1355.69,
+     -906.98
+    ],
+    [
+     1311.28,
+     -1016.13
+    ],
+    [
+     1294.45,
+     -1057.48
+    ],
+    [
+     1248.32,
+     -1170.87
+    ],
+    [
+     1203.21,
+     -1281.72
+    ],
+    [
+     1157.61,
+     -1393.8
+    ],
+    [
+     1152.65,
+     -1406.0
+    ],
+    [
+     1146.09,
+     -1422.09
+    ]
+   ],
+   "nodeIds": [
+    33436601,
+    8764826273,
+    8764826274,
+    8764826275,
+    8764826276,
+    8764826277,
+    8764826278,
+    8764826279,
+    8764826280,
+    8764826281,
+    8764826282,
+    8764826283,
+    8764826284,
+    8764826285,
+    8764826286,
+    8764826287,
+    8764826288,
+    8764826289,
+    8764826290,
+    8764826291,
+    8764826292,
+    33439747
+   ],
+   "photo": "https://liftblog.com/cascade-express-mt-hood-meadows-or/",
+   "sources": {
+    "name": "LiftBlog inventory",
+    "manufacturer": "LiftBlog inventory",
+    "model": "unverified",
+    "year": "LiftBlog inventory",
+    "capacity": "LiftBlog inventory",
+    "type": "LiftBlog inventory",
+    "lengthFt": "LiftBlog inventory",
+    "riseFt": "LiftBlog inventory",
+    "towers": "LiftBlog inventory",
+    "lineSpeedMps": "LiftBlog inventory",
+    "ridersPerHour": "LiftBlog inventory",
+    "chairCount": "unverified",
+    "drive": "unverified",
+    "rideMinutes": "LiftBlog inventory",
+    "way": "https://www.openstreetmap.org/way/5039502",
+    "path": "https://www.openstreetmap.org/way/5039502",
+    "nodeIds": "https://www.openstreetmap.org/way/5039502"
+   }
+  },
+  {
+   "name": "Daisy",
+   "manufacturer": "Doppelmayr",
+   "model": null,
+   "year": 1972,
+   "capacity": 2,
+   "type": "fixed",
+   "lengthFt": 3505,
+   "riseFt": 675,
+   "towers": 15,
+   "lineSpeedMps": 2.54,
+   "ridersPerHour": 1616,
+   "chairCount": null,
+   "drive": "Bottom",
+   "rideMinutes": 7.0,
+   "way": 5039713,
+   "path": [
+    [
+     2496.87,
+     614.0
+    ],
+    [
+     2479.49,
+     603.44
+    ],
+    [
+     2462.05,
+     592.87
+    ],
+    [
+     2386.72,
+     547.23
+    ],
+    [
+     2283.46,
+     484.67
+    ],
+    [
+     2197.67,
+     432.68
+    ],
+    [
+     2183.45,
+     424.07
+    ],
+    [
+     2050.41,
+     343.46
+    ],
+    [
+     2006.69,
+     316.96
+    ],
+    [
+     1979.75,
+     300.64
+    ],
+    [
+     1800.97,
+     192.29
+    ],
+    [
+     1689.37,
+     124.68
+    ],
+    [
+     1663.51,
+     109.0
+    ]
+   ],
+   "nodeIds": [
+    33446144,
+    8764803913,
+    8764803912,
+    8764803911,
+    8764803910,
+    8764803909,
+    8764803908,
+    8764803907,
+    8764803906,
+    8764803905,
+    8764803904,
+    8764803903,
+    33439241
+   ],
+   "photo": "https://liftblog.com/daisy-mt-hood-meadows-or/",
+   "sources": {
+    "name": "LiftBlog inventory",
+    "manufacturer": "LiftBlog inventory",
+    "model": "unverified",
+    "year": "LiftBlog inventory",
+    "capacity": "LiftBlog inventory",
+    "type": "LiftBlog inventory",
+    "lengthFt": "LiftBlog inventory",
+    "riseFt": "LiftBlog inventory",
+    "towers": "LiftBlog inventory",
+    "lineSpeedMps": "LiftBlog inventory",
+    "ridersPerHour": "LiftBlog inventory",
+    "chairCount": "unverified",
+    "drive": "LiftBlog inventory",
+    "rideMinutes": "LiftBlog inventory",
+    "way": "https://www.openstreetmap.org/way/5039713",
+    "path": "https://www.openstreetmap.org/way/5039713",
+    "nodeIds": "https://www.openstreetmap.org/way/5039713"
+   }
+  },
+  {
+   "name": "Easy Rider",
+   "manufacturer": "Riblet",
+   "model": "Bail chairs (2007)",
+   "year": 1969,
+   "capacity": 2,
+   "type": "fixed",
+   "lengthFt": 2341,
+   "riseFt": 433,
+   "towers": 11,
+   "lineSpeedMps": 2.286,
+   "ridersPerHour": 1200,
+   "chairCount": null,
+   "drive": "Bottom",
+   "rideMinutes": 5.2,
+   "way": 5040192,
+   "path": [
+    [
+     2267.97,
+     722.94
+    ],
+    [
+     2232.0,
+     705.07
+    ],
+    [
+     2106.88,
+     642.9
+    ],
+    [
+     2005.99,
+     592.76
+    ],
+    [
+     1957.35,
+     568.59
+    ],
+    [
+     1945.72,
+     562.82
+    ],
+    [
+     1795.77,
+     488.3
+    ],
+    [
+     1730.67,
+     455.95
+    ],
+    [
+     1713.06,
+     447.2
+    ],
+    [
+     1679.01,
+     430.27
+    ],
+    [
+     1670.09,
+     425.84
+    ],
+    [
+     1647.53,
+     414.61
+    ]
+   ],
+   "nodeIds": [
+    33425676,
+    8764803876,
+    8764803877,
+    8764803878,
+    8764803880,
+    8764803879,
+    8764803881,
+    8764803882,
+    8764803883,
+    9044612207,
+    8764803884,
+    33444410
+   ],
+   "photo": "https://liftblog.com/easy-rider-mt-hood-meadows-or/",
+   "sources": {
+    "name": "LiftBlog inventory",
+    "manufacturer": "LiftBlog inventory",
+    "model": "https://liftblog.com/easy-rider-mt-hood-meadows-or/",
+    "year": "LiftBlog inventory",
+    "capacity": "LiftBlog inventory",
+    "type": "LiftBlog inventory",
+    "lengthFt": "LiftBlog inventory",
+    "riseFt": "LiftBlog inventory",
+    "towers": "LiftBlog inventory",
+    "lineSpeedMps": "LiftBlog inventory",
+    "ridersPerHour": "LiftBlog inventory",
+    "chairCount": "unverified",
+    "drive": "LiftBlog inventory",
+    "rideMinutes": "LiftBlog inventory",
+    "way": "https://www.openstreetmap.org/way/5040192",
+    "path": "https://www.openstreetmap.org/way/5040192",
+    "nodeIds": "https://www.openstreetmap.org/way/5040192"
+   }
+  },
+  {
+   "name": "Heather Canyon",
+   "manufacturer": "Yan",
+   "model": null,
+   "year": 1996,
+   "capacity": 2,
+   "type": "fixed",
+   "lengthFt": null,
+   "riseFt": 705,
+   "towers": 17,
+   "lineSpeedMps": null,
+   "ridersPerHour": null,
+   "chairCount": null,
+   "drive": "Top",
+   "rideMinutes": 6.5,
+   "way": 94499130,
+   "path": [
+    [
+     3636.68,
+     -890.47
+    ],
+    [
+     3612.14,
+     -867.06
+    ],
+    [
+     3570.44,
+     -827.32
+    ],
+    [
+     3555.8,
+     -813.36
+    ],
+    [
+     3525.47,
+     -784.47
+    ],
+    [
+     3424.63,
+     -688.37
+    ],
+    [
+     3372.14,
+     -638.35
+    ],
+    [
+     3321.05,
+     -589.68
+    ],
+    [
+     3246.15,
+     -518.3
+    ],
+    [
+     3190.38,
+     -465.17
+    ],
+    [
+     3141.91,
+     -418.99
+    ],
+    [
+     3085.71,
+     -365.44
+    ],
+    [
+     3029.19,
+     -311.58
+    ],
+    [
+     2996.06,
+     -280.03
+    ],
+    [
+     2981.91,
+     -266.59
+    ]
+   ],
+   "nodeIds": [
+    1097701953,
+    8764826259,
+    14340283570,
+    14340283571,
+    14340283569,
+    8764826258,
+    8764826257,
+    8764826256,
+    8764826255,
+    8764826253,
+    8764826252,
+    8764826251,
+    8764826250,
+    8764826249,
+    1097701954
+   ],
+   "photo": "https://liftblog.com/heather-canyon-mt-hood-meadows-or/",
+   "sources": {
+    "name": "LiftBlog inventory",
+    "manufacturer": "LiftBlog inventory",
+    "model": "unverified",
+    "year": "LiftBlog inventory",
+    "capacity": "LiftBlog inventory",
+    "type": "LiftBlog inventory",
+    "lengthFt": "unverified",
+    "riseFt": "LiftBlog inventory",
+    "towers": "LiftBlog inventory",
+    "lineSpeedMps": "unverified",
+    "ridersPerHour": "unverified",
+    "chairCount": "unverified",
+    "drive": "LiftBlog inventory",
+    "rideMinutes": "LiftBlog inventory",
+    "way": "https://www.openstreetmap.org/way/94499130",
+    "path": "https://www.openstreetmap.org/way/94499130",
+    "nodeIds": "https://www.openstreetmap.org/way/94499130"
+   }
+  },
+  {
+   "name": "Hood River Express",
+   "manufacturer": "Poma",
+   "model": null,
+   "year": 1995,
+   "capacity": 4,
+   "type": "detachable",
+   "lengthFt": 5945,
+   "riseFt": 1405,
+   "towers": 21,
+   "lineSpeedMps": 5.588,
+   "ridersPerHour": 1840,
+   "chairCount": 102,
+   "drive": "Top",
+   "rideMinutes": 5.4,
+   "way": 5039814,
+   "path": [
+    [
+     4243.68,
+     1172.44
+    ],
+    [
+     4230.07,
+     1156.2
+    ],
+    [
+     4194.75,
+     1114.08
+    ],
+    [
+     4144.38,
+     1054.0
+    ],
+    [
+     4080.47,
+     977.75
+    ],
+    [
+     4045.13,
+     935.61
+    ],
+    [
+     3994.51,
+     875.23
+    ],
+    [
+     3970.56,
+     846.66
+    ],
+    [
+     3931.01,
+     799.49
+    ],
+    [
+     3883.96,
+     743.36
+    ],
+    [
+     3776.68,
+     613.31
+    ],
+    [
+     3723.47,
+     549.35
+    ],
+    [
+     3653.2,
+     465.62
+    ],
+    [
+     3620.04,
+     426.11
+    ],
+    [
+     3563.23,
+     358.42
+    ],
+    [
+     3517.11,
+     303.48
+    ],
+    [
+     3425.38,
+     194.19
+    ],
+    [
+     3383.84,
+     144.68
+    ],
+    [
+     3325.02,
+     74.59
+    ],
+    [
+     3252.22,
+     -12.16
+    ],
+    [
+     3194.55,
+     -80.88
+    ],
+    [
+     3142.89,
+     -142.44
+    ],
+    [
+     3122.1,
+     -167.21
+    ]
+   ],
+   "nodeIds": [
+    33435756,
+    8764826313,
+    8764826312,
+    8764826311,
+    8764826310,
+    8764826306,
+    8764826309,
+    8764826308,
+    8764826307,
+    8764826305,
+    8764826304,
+    8764826303,
+    8764826302,
+    8764826301,
+    8764826300,
+    8764826299,
+    8764826298,
+    8764826297,
+    8764826296,
+    8764826295,
+    8764826294,
+    8764826293,
+    33416402
+   ],
+   "photo": "https://liftblog.com/hood-river-express-mt-hood-meadows/",
+   "sources": {
+    "name": "LiftBlog inventory",
+    "manufacturer": "LiftBlog inventory",
+    "model": "unverified",
+    "year": "LiftBlog inventory",
+    "capacity": "LiftBlog inventory",
+    "type": "LiftBlog inventory",
+    "lengthFt": "LiftBlog inventory",
+    "riseFt": "LiftBlog inventory",
+    "towers": "LiftBlog inventory",
+    "lineSpeedMps": "LiftBlog inventory",
+    "ridersPerHour": "LiftBlog inventory",
+    "chairCount": "LiftBlog inventory",
+    "drive": "LiftBlog inventory",
+    "rideMinutes": "LiftBlog inventory",
+    "way": "https://www.openstreetmap.org/way/5039814",
+    "path": "https://www.openstreetmap.org/way/5039814",
+    "nodeIds": "https://www.openstreetmap.org/way/5039814"
+   }
+  },
+  {
+   "name": "Mt. Hood Express",
+   "manufacturer": "Leitner-Poma",
+   "model": null,
+   "year": 2023,
+   "capacity": 6,
+   "type": "detachable",
+   "lengthFt": 4314,
+   "riseFt": 1174,
+   "towers": 19,
+   "lineSpeedMps": 5.08,
+   "ridersPerHour": 3600,
+   "chairCount": 96,
+   "drive": "Top",
+   "rideMinutes": 4.3,
+   "way": 5039422,
+   "path": [
+    [
+     2479.95,
+     365.69
+    ],
+    [
+     2455.94,
+     312.9
+    ],
+    [
+     2414.25,
+     221.31
+    ],
+    [
+     2373.8,
+     132.42
+    ],
+    [
+     2355.3,
+     91.78
+    ],
+    [
+     2323.45,
+     21.8
+    ],
+    [
+     2238.27,
+     -165.37
+    ],
+    [
+     2189.88,
+     -271.7
+    ],
+    [
+     2138.39,
+     -384.81
+    ],
+    [
+     2136.52,
+     -388.93
+    ],
+    [
+     2073.57,
+     -527.26
+    ],
+    [
+     2010.44,
+     -665.98
+    ],
+    [
+     2008.33,
+     -670.63
+    ],
+    [
+     1963.86,
+     -768.34
+    ],
+    [
+     1945.31,
+     -809.1
+    ],
+    [
+     1936.06,
+     -829.43
+    ]
+   ],
+   "nodeIds": [
+    33433896,
+    8764826238,
+    8764826237,
+    8764826236,
+    8764826235,
+    8764826234,
+    8764826233,
+    8764826232,
+    8764826231,
+    8764826230,
+    8764826229,
+    8764826228,
+    8764826227,
+    8764826226,
+    8764826225,
+    33436870
+   ],
+   "photo": "https://liftblog.com/mt-hood-express-mt-hood-meadows-or-2/",
+   "sources": {
+    "name": "LiftBlog inventory",
+    "manufacturer": "LiftBlog inventory",
+    "model": "unverified",
+    "year": "LiftBlog inventory",
+    "capacity": "LiftBlog inventory",
+    "type": "LiftBlog inventory",
+    "lengthFt": "LiftBlog inventory",
+    "riseFt": "LiftBlog inventory",
+    "towers": "LiftBlog inventory",
+    "lineSpeedMps": "LiftBlog inventory",
+    "ridersPerHour": "LiftBlog inventory",
+    "chairCount": "LiftBlog inventory",
+    "drive": "LiftBlog inventory",
+    "rideMinutes": "LiftBlog inventory",
+    "way": "https://www.openstreetmap.org/way/5039422",
+    "path": "https://www.openstreetmap.org/way/5039422",
+    "nodeIds": "https://www.openstreetmap.org/way/5039422"
+   }
+  },
+  {
+   "name": "Shooting Star Express",
+   "manufacturer": "Poma",
+   "model": null,
+   "year": 1998,
+   "capacity": 4,
+   "type": "detachable",
+   "lengthFt": 4229,
+   "riseFt": 935,
+   "towers": 15,
+   "lineSpeedMps": 6.096,
+   "ridersPerHour": 2180,
+   "chairCount": null,
+   "drive": "Top",
+   "rideMinutes": 3.5,
+   "way": 28476046,
+   "path": [
+    [
+     3300.3,
+     -592.5
+    ],
+    [
+     3174.45,
+     -639.41
+    ],
+    [
+     3088.33,
+     -671.5
+    ],
+    [
+     3056.57,
+     -683.33
+    ],
+    [
+     2991.53,
+     -707.57
+    ],
+    [
+     2916.94,
+     -735.37
+    ],
+    [
+     2852.05,
+     -759.55
+    ],
+    [
+     2750.45,
+     -797.41
+    ],
+    [
+     2657.79,
+     -831.96
+    ],
+    [
+     2546.56,
+     -873.42
+    ],
+    [
+     2459.78,
+     -905.76
+    ],
+    [
+     2370.95,
+     -938.87
+    ],
+    [
+     2250.64,
+     -983.73
+    ],
+    [
+     2147.34,
+     -1022.24
+    ],
+    [
+     2125.05,
+     -1030.55
+    ]
+   ],
+   "nodeIds": [
+    312823302,
+    8764826260,
+    8764826261,
+    8764826262,
+    8764826263,
+    8764826264,
+    8764826265,
+    8764826266,
+    8764826267,
+    8764826268,
+    8764826269,
+    8764826270,
+    8764826271,
+    8764826272,
+    312823303
+   ],
+   "photo": "https://liftblog.com/shooting-star-express-mt-hood-meadows-or/",
+   "sources": {
+    "name": "LiftBlog inventory",
+    "manufacturer": "LiftBlog inventory",
+    "model": "unverified",
+    "year": "LiftBlog inventory",
+    "capacity": "LiftBlog inventory",
+    "type": "LiftBlog inventory",
+    "lengthFt": "LiftBlog inventory",
+    "riseFt": "LiftBlog inventory",
+    "towers": "LiftBlog inventory",
+    "lineSpeedMps": "LiftBlog inventory",
+    "ridersPerHour": "LiftBlog inventory",
+    "chairCount": "unverified",
+    "drive": "LiftBlog inventory",
+    "rideMinutes": "LiftBlog inventory",
+    "way": "https://www.openstreetmap.org/way/28476046",
+    "path": "https://www.openstreetmap.org/way/28476046",
+    "nodeIds": "https://www.openstreetmap.org/way/28476046"
+   }
+  },
+  {
+   "name": "Stadium Express",
+   "manufacturer": "Leitner-Poma",
+   "model": "LPA",
+   "year": 2011,
+   "capacity": 4,
+   "type": "detachable",
+   "lengthFt": 2800,
+   "riseFt": 581,
+   "towers": 12,
+   "lineSpeedMps": 5.08,
+   "ridersPerHour": 2000,
+   "chairCount": 52,
+   "drive": "Bottom",
+   "rideMinutes": 2.8,
+   "way": 5040048,
+   "path": [
+    [
+     2524.61,
+     433.67
+    ],
+    [
+     2544.46,
+     399.09
+    ],
+    [
+     2572.03,
+     351.07
+    ],
+    [
+     2626.8,
+     255.72
+    ],
+    [
+     2651.93,
+     211.95
+    ],
+    [
+     2721.21,
+     91.31
+    ],
+    [
+     2742.63,
+     54.03
+    ],
+    [
+     2815.01,
+     -72.02
+    ],
+    [
+     2830.8,
+     -99.51
+    ],
+    [
+     2844.43,
+     -123.25
+    ],
+    [
+     2870.97,
+     -169.47
+    ],
+    [
+     2936.91,
+     -284.3
+    ]
+   ],
+   "nodeIds": [
+    33439788,
+    8764826240,
+    8764826239,
+    8764826241,
+    8764826242,
+    8764826243,
+    8764826244,
+    8764826245,
+    8764826246,
+    8764826247,
+    8764826248,
+    33443309
+   ],
+   "photo": "https://liftblog.com/stadium-express-mt-hood-meadows-or/",
+   "sources": {
+    "name": "LiftBlog inventory",
+    "manufacturer": "LiftBlog inventory",
+    "model": "https://liftblog.com/stadium-express-mt-hood-meadows-or/",
+    "year": "LiftBlog inventory",
+    "capacity": "LiftBlog inventory",
+    "type": "LiftBlog inventory",
+    "lengthFt": "LiftBlog inventory",
+    "riseFt": "LiftBlog inventory",
+    "towers": "LiftBlog inventory",
+    "lineSpeedMps": "LiftBlog inventory",
+    "ridersPerHour": "LiftBlog inventory",
+    "chairCount": "LiftBlog inventory",
+    "drive": "LiftBlog inventory",
+    "rideMinutes": "LiftBlog inventory",
+    "way": "https://www.openstreetmap.org/way/5040048",
+    "path": "https://www.openstreetmap.org/way/5040048",
+    "nodeIds": "https://www.openstreetmap.org/way/5040048"
+   }
+  },
+  {
+   "name": "Vista Express",
+   "manufacturer": "Leitner-Poma",
+   "model": "Omega return",
+   "year": 2004,
+   "capacity": 4,
+   "type": "detachable",
+   "lengthFt": 5494,
+   "riseFt": 1119,
+   "towers": 19,
+   "lineSpeedMps": 6.096,
+   "ridersPerHour": 1963,
+   "chairCount": 113,
+   "drive": "Bottom",
+   "rideMinutes": 4.6,
+   "way": 45230042,
+   "path": [
+    [
+     2352.82,
+     756.85
+    ],
+    [
+     2301.09,
+     709.96
+    ],
+    [
+     2271.5,
+     683.17
+    ],
+    [
+     2200.21,
+     618.63
+    ],
+    [
+     2127.78,
+     553.05
+    ],
+    [
+     2044.61,
+     477.75
+    ],
+    [
+     1969.61,
+     409.85
+    ],
+    [
+     1904.6,
+     350.98
+    ],
+    [
+     1826.14,
+     279.96
+    ],
+    [
+     1758.74,
+     218.92
+    ],
+    [
+     1672.56,
+     140.89
+    ],
+    [
+     1587.16,
+     63.55
+    ],
+    [
+     1528.78,
+     10.69
+    ],
+    [
+     1421.98,
+     -86.02
+    ],
+    [
+     1307.28,
+     -189.88
+    ],
+    [
+     1226.01,
+     -263.48
+    ],
+    [
+     1178.71,
+     -306.32
+    ],
+    [
+     1160.05,
+     -323.23
+    ],
+    [
+     1147.9,
+     -334.23
+    ],
+    [
+     1120.08,
+     -359.43
+    ]
+   ],
+   "nodeIds": [
+    574184544,
+    8764803885,
+    8764803886,
+    8764803887,
+    8764803889,
+    8764803888,
+    8764803890,
+    8764803891,
+    8764803892,
+    8764803894,
+    8764803893,
+    8764803895,
+    8764803896,
+    8764803897,
+    8764803898,
+    8764803899,
+    8764803900,
+    8764803901,
+    8764803902,
+    574184545
+   ],
+   "photo": "https://liftblog.com/vista-express-mt-hood-meadows-or/",
+   "sources": {
+    "name": "LiftBlog inventory",
+    "manufacturer": "LiftBlog inventory",
+    "model": "https://liftblog.com/vista-express-mt-hood-meadows-or/",
+    "year": "LiftBlog inventory",
+    "capacity": "LiftBlog inventory",
+    "type": "LiftBlog inventory",
+    "lengthFt": "LiftBlog inventory",
+    "riseFt": "LiftBlog inventory",
+    "towers": "LiftBlog inventory",
+    "lineSpeedMps": "LiftBlog inventory",
+    "ridersPerHour": "LiftBlog inventory",
+    "chairCount": "LiftBlog inventory",
+    "drive": "LiftBlog inventory",
+    "rideMinutes": "LiftBlog inventory",
+    "way": "https://www.openstreetmap.org/way/45230042",
+    "path": "https://www.openstreetmap.org/way/45230042",
+    "nodeIds": "https://www.openstreetmap.org/way/45230042"
+   }
+  }
+ ]
+}

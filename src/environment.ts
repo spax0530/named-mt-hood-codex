@@ -52,8 +52,8 @@ export async function woodland(height:(x:number,z:number)=>number,crown:(x:numbe
  trees.frustumCulled=false;trees.count=0
  const m=new T.Matrix4()
  let last=''
- function update(c:T.Vector3,level:number,revision:number){
-   const x=Math.round(c.x/120),z=Math.round(c.z/120),key=[x,z,level,revision].join()
+ function update(c:T.Vector3,level:number,revision:number,cleared?:(x:number,z:number)=>boolean){
+   const x=Math.round(c.x/120),z=Math.round(c.z/120),key=[x,z,level,revision,!!cleared].join()
    if(key===last)return
    last=key;trees.count=0
    const radius=[450,960,1260][level]
@@ -64,6 +64,7 @@ export async function woodland(height:(x:number,z:number)=>number,crown:(x:numbe
      const k=Math.floor(X/16+1024)+2048*Math.floor(Z/16+1024)
      const measured=crown(X,Z)
      if(trees.count>=42000||(measured===null?mask[k*4]<65+hash(i,j+9)*180:measured<3.5))continue
+     if(cleared?.(X,Z))continue
      const fade=1-T.MathUtils.smoothstep(Math.hypot(X-c.x,Z-c.z),radius*.65,radius); const h=height(X,Z),s=fade*(measured===null?(10+21*hash(i+54,j))*T.MathUtils.clamp((1910-h)/285,.2,1):measured)
      trees.setMatrixAt(trees.count++,m.makeRotationY(hash(i,j)*6).scale(new T.Vector3(s*(.73+.42*hash(i+2,j)),s,s*(.75+.43*hash(i,j+1)))).setPosition(X,h-1,Z))
    }

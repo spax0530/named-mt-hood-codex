@@ -65,3 +65,29 @@ Checked the south face, summit, Government Camp, town center, Timberline and Mea
 Run python tools/massif.py after the regional bake. It obtains four 2048 m square DOGAMI and OSIP RGB exports in UTM 10N covering E 600064–604160 and N 5022720–5026816 at 1 m spacing. Summit maximum 3427.037 m. The 4096² winter surface uses aerial color and local contrast, lidar slope, terrain curvature and directional shadows. Snow, ice and exposed rock are inferred. The summer capture cannot verify winter conditions. The older summit pair is used if the new package fails. The valley WebP re-encodes the regional winter image. Native geometry varies by distance and quality.
 
 Rendering reference only, [Cesium globe loading and level of detail](https://cesium.com/downloads/cesiumjs/releases/1.118/Build/Documentation/Globe.html). The implementation remains Three.js.
+
+## Mt. Hood Meadows · December 15, 2026
+
+- [Resort operations report](https://cloudserv.skihood.com/), [official 2026–27 map](https://cms.skihood.com/uploads/Trail_Map_20x17_2026_27_map_APPROVED_fd40289331.jpg), [lodge floor plans](https://cms.skihood.com/uploads/Lodge_Map_Brochure_17x11_v2_1cc63b2083.pdf) and [Mazot](https://www.skihood.com/explore/Restaurants-and-Bars/Mazot). Copyright Mt. Hood Meadows. Visual and factual checks only. The report lists ten chairlifts plus Ballroom Carpet. Blue was removed in 2025 per the inventory. Guest services are in the main lodge complex and rentals are in Sahale. There is no verified standalone ticket office in the selected data.
+- [LiftBlog inventory](https://liftblog.com/mt-hood-meadows-or/) and [published table](https://docs.google.com/spreadsheets/d/16OLQW9gJf2r0FmzK2lnm07HEPzgfh83KJCA3FlhQbtw/pubhtml?gid=1721907776&single=true). Peter Landsman / LiftBlog, rights retained. Manually checked against the report and trail map. The per-field source keys in lifts.json refer to this table, the individual photo pages or the OSM way. Manufacturer, installation year, type, tower count, rise, reported length, design speed, capacity and chair inventory are secondary-source facts. Speed in ft/min multiplied by 0.00508. No real-time telemetry. Model labels may identify a terminal or retrofit only.
+- [Geofabrik Oregon](https://download.geofabrik.de/north-america/us/oregon/oregon-261215.osm.pbf), MD5 68037986a11164284157639c06ab16e9. © OpenStreetMap contributors, ODbL 1.0 as above. Place this extract at raw/or.pbf and run python tools/meadows.py. OSM-derived data in lifts.json and meadows.json offered under ODbL. This snapshot is two days newer than regional structures.dat. New lift hardware supersedes the prior roof proxies. Some building tags are unidentified, some service buildings may be missing. Surface mask and vector pavement can differ at the edges.
+- Oregon OSIP 2024, same terms and agency as above. Inspected 360 m squares sampled at 0.3 m centered at local (2500,530), (2450,380) and (4320,1090) to check base footprints, orientation and parking. [Sahale construction photography](https://www.bremik.com/portfolio/mt-hood-meadows-sahale-lodge/) by Bremik Construction and [IMEG project notes](https://imegcorp.com/project/new-ski-lodge-building-expansion/). Copyright respective publishers. External references only. Wide overhang, timber soffit, projecting glazing and the bridge are modeled. The lower entrances, heights, materials and lettering remain inferred. Other sites primarily use aerial geometry and inferred facades. No interiors or verified maintenance inventory.
+
+### Carrier references and validation
+
+Each row links to the individual LiftBlog gallery used for that installation. All photos are reference-only and remain with their respective owners. Shared procedural components approximate repeated shapes. Line speed on Heather is inferred from projected displacement and published ride minutes. For lines without chair counts, the estimated fleet uses simulated loop time and nominal hourly capacity. Heather uses an unverified 1,200 riders per hour for this calculation only. Carrier spacing, side of ascent, support height, sag, terminal entry curves, wheel assemblies and restraint details need survey or manufacturer verification. Terminal speed for detachable lifts eases to 0.92 m/s. Fixed grips maintain speed throughout.
+
+| Installation | Mapped pylons | Estimated additions | Published count | Carrier count source |
+|---|---:|---:|---:|---|
+| [Buttercup](https://liftblog.com/buttercup-mt-hood-meadows-or-2/) | 4 | 1 | 5 | Estimated |
+| [Cascade Express](https://liftblog.com/cascade-express-mt-hood-meadows-or/) | 20 | 1 | 21 | Estimated |
+| [Daisy](https://liftblog.com/daisy-mt-hood-meadows-or/) | 11 | 4 | 15 | Estimated |
+| [Easy Rider](https://liftblog.com/easy-rider-mt-hood-meadows-or/) | 10 | 1 | 11 | Estimated |
+| [Heather Canyon](https://liftblog.com/heather-canyon-mt-hood-meadows-or/) | 13 | 4 | 17 | Estimated |
+| [Hood River Express](https://liftblog.com/hood-river-express-mt-hood-meadows/) | 21 | 0 | 21 | 102 |
+| [Mt. Hood Express](https://liftblog.com/mt-hood-express-mt-hood-meadows-or-2/) | 14 | 5 | 19 | 96 |
+| [Shooting Star Express](https://liftblog.com/shooting-star-express-mt-hood-meadows-or/) | 13 | 2 | 15 | Estimated |
+| [Stadium Express](https://liftblog.com/stadium-express-mt-hood-meadows-or/) | 10 | 2 | 12 | 52 |
+| [Vista Express](https://liftblog.com/vista-express-mt-hood-meadows-or/) | 18 | 1 | 19 | 113 |
+
+134 mapped intermediate nodes were tagged as pylons. The renderer splits the longest remaining spans to reach the published total of 155. These 21 additions are excluded from raw path arrays. Some tagged points may predate rebuilds, particularly Mt. Hood Express. The lower and upper Cascade enclosures, Easy Rider A-frame, Buttercup loading belt and the six-pack's storage rail reflect gallery observations. Positions and equipment are unsuitable for navigation or technical use.
